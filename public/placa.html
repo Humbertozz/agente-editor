@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Primeiro Lugar · A plaquinha que enche seu Google de avaliação</title>
+<meta name="description" content="Seu cliente aproxima o celular e cai direto na tela de avaliação do seu Google. Sem link, sem QR code, sem pedir. A partir de R$ 175,90.">
+<meta name="theme-color" content="#07070a">
+<meta property="og:title" content="Seu concorrente não é melhor. Ele só tem mais avaliação.">
+<meta property="og:description" content="A plaquinha NFC que transforma cliente satisfeito em avaliação no Google — em 8 segundos.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a; --bg2:#0e0e14; --fg:#f4f1ec; --mist:#a39d95;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --live:#ff2d55; --vi:#a855f7; --cy:#22d3ee;
+  --H:Outfit,'Inter Display',Inter,sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--fg);
+  font:400 17px/1.65 Inter,system-ui,sans-serif;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--wrap),92vw);margin-inline:auto}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
+
+/* brilho de fundo */
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.75}
+.glow i{position:absolute;border-radius:50%;filter:blur(110px);display:block}
+.g1{width:620px;height:620px;background:rgba(255,45,85,.22);top:-240px;left:-140px}
+.g2{width:560px;height:560px;background:rgba(168,85,247,.20);top:18%;right:-220px}
+.g3{width:520px;height:520px;background:rgba(34,211,238,.10);bottom:4%;left:35%}
+main,header{position:relative;z-index:1}
+
+/* navegação */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);
+  background:rgba(7,7,10,.78);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:30px;height:70px}
+.logo{font-family:var(--H);font-weight:900;font-size:19px;letter-spacing:-.04em;display:flex;align-items:center;gap:9px}
+.logo b{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;
+  background:linear-gradient(135deg,var(--live),var(--vi));font-size:14px;color:#fff}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;color:var(--mist);font-weight:500}
+.nav nav a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;font-family:var(--H);font-weight:800;
+  font-size:15px;letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:linear-gradient(135deg,var(--live),#ff5e7d);color:#fff;
+  box-shadow:0 10px 34px rgba(255,45,85,.34)}
+.btn-p:hover{box-shadow:0 14px 42px rgba(255,45,85,.46)}
+.btn-g{background:transparent;color:var(--fg);border-color:var(--line2)}
+.btn-g:hover{border-color:var(--fg);background:rgba(255,255,255,.04)}
+.btn-lg{padding:17px 32px;font-size:17px}
+.nav .btn{margin-left:4px}
+.burger{display:none;margin-left:auto;background:none;border:0;color:var(--fg);font-size:26px;cursor:pointer}
+
+/* chips e rótulos */
+.eyebrow{font-family:var(--H);font-weight:800;font-size:11.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--live);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.chip{font-size:13px;font-weight:600;padding:8px 15px;border-radius:999px;
+  border:1px solid var(--line2);color:var(--mist)}
+.chip.on{border-color:rgba(34,211,238,.45);color:var(--cy);background:rgba(34,211,238,.07)}
+
+/* hero */
+.hero{padding:62px 0 74px}
+.hero-grid{display:grid;grid-template-columns:1.14fr .86fr;gap:52px;align-items:center}
+h1{font-family:var(--H);font-weight:900;font-size:clamp(40px,5.1vw,70px);
+  line-height:.98;letter-spacing:-.045em}
+h1 mark{background:linear-gradient(135deg,var(--live),#ff6b88);color:#fff;
+  padding:0 .16em;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mist);margin-top:24px;max-width:50ch}
+.lede b{color:var(--fg);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px;align-items:center}
+.price-tag{display:flex;align-items:baseline;gap:9px;margin-top:30px}
+.price-tag span{font-size:13.5px;color:var(--mist);font-weight:500}
+.price-tag strong{font-family:var(--H);font-weight:900;font-size:36px;letter-spacing:-.04em}
+
+.shot{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+  background:var(--bg2);box-shadow:0 26px 64px rgba(0,0,0,.55)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:52% 46%}
+.shot.hero-shot{aspect-ratio:4/3.1}
+/* a foto de medidas tem fundo branco: vira um cartao claro de proposito */
+.shot.light{aspect-ratio:4/3;background:#fff;padding:14px;border-color:rgba(255,255,255,.14)}
+.shot.light img{object-fit:contain}
+.shot.light::after{display:none}
+.shot::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 58%,rgba(7,7,10,.5))}
+.badge{position:absolute;z-index:2;bottom:18px;left:18px;right:18px;
+  display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;
+  background:rgba(7,7,10,.82);backdrop-filter:blur(14px);border:1px solid var(--line2)}
+.badge i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--cy),#0891b2);font-style:normal;font-size:18px}
+.badge p{font-size:14px;line-height:1.4}
+.badge p b{font-family:var(--H);font-weight:800;display:block;font-size:15px}
+
+/* seções */
+section{padding:78px 0}
+.sec-head{max-width:720px;margin-bottom:44px}
+h2{font-family:var(--H);font-weight:900;font-size:clamp(30px,3.7vw,50px);
+  line-height:1.02;letter-spacing:-.04em}
+h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;
+  color:var(--live);letter-spacing:-.01em}
+.sec-head p{color:var(--mist);margin-top:18px;font-size:18px}
+
+/* comparativo do problema */
+.versus{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
+.vcard{border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--bg2)}
+.vcard.bad{border-color:rgba(255,45,85,.3)}
+.vcard.good{border-color:rgba(34,211,238,.34);background:linear-gradient(180deg,rgba(34,211,238,.07),var(--bg2))}
+.vcard .who{font-family:var(--H);font-weight:800;font-size:15px;margin-bottom:20px;color:var(--mist)}
+.stars{font-size:21px;letter-spacing:3px;margin-bottom:7px}
+.vnum{font-family:var(--H);font-weight:900;font-size:46px;letter-spacing:-.04em;line-height:1}
+.vnum small{font-size:15px;font-weight:600;color:var(--mist);letter-spacing:0;margin-left:7px}
+.vcard ul{list-style:none;margin-top:22px;display:grid;gap:11px;font-size:14.5px;color:var(--mist)}
+.vcard li{display:flex;gap:10px}
+.vcard li::before{content:"—";color:var(--line2);flex:none}
+.vs{display:grid;place-items:center;font-family:var(--H);font-weight:900;
+  font-size:14px;color:var(--mist);letter-spacing:.1em}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:22px;padding:32px;background:var(--bg2);
+  position:relative;overflow:hidden}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:18px;right:22px;
+  font-family:var(--H);font-weight:900;font-size:58px;letter-spacing:-.05em;
+  color:rgba(255,255,255,.055);line-height:1}
+.step h3{font-family:var(--H);font-weight:800;font-size:21px;letter-spacing:-.025em;margin:16px 0 10px}
+.step p{font-size:15px;color:var(--mist)}
+.step i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;
+  font-style:normal;font-size:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.step.hl{border-color:rgba(255,45,85,.34);background:linear-gradient(180deg,rgba(255,45,85,.08),var(--bg2))}
+.step.hl i{background:linear-gradient(135deg,var(--live),#ff5e7d)}
+
+/* prova */
+.proof{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:center}
+.quote{border-left:3px solid var(--live);padding:6px 0 6px 24px;margin:26px 0}
+.quote p{font-size:19px;line-height:1.5}
+.quote cite{display:block;margin-top:12px;font-size:13.5px;color:var(--mist);font-style:normal}
+.facts{display:grid;gap:14px;margin-top:26px}
+.fact{display:flex;gap:15px;align-items:flex-start;padding:18px 20px;border-radius:16px;
+  border:1px solid var(--line);background:var(--bg2)}
+.fact i{font-style:normal;font-size:19px;flex:none;margin-top:1px}
+.fact b{font-family:var(--H);font-weight:800;display:block;font-size:16px;margin-bottom:4px}
+.fact span{font-size:14.5px;color:var(--mist)}
+
+/* produto */
+.prod{display:grid;grid-template-columns:.78fr 1.22fr;gap:46px;align-items:center}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:30px}
+.spec{border:1px solid var(--line);border-radius:16px;padding:19px;background:var(--bg2)}
+.spec .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);font-weight:600}
+.spec .v{font-family:var(--H);font-weight:800;font-size:20px;letter-spacing:-.03em;margin-top:6px}
+
+/* preços */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.plan{border:1px solid var(--line);border-radius:24px;padding:32px 28px;background:var(--bg2);
+  display:grid;gap:18px;align-content:start;position:relative}
+.plan.top{border-color:var(--live);background:linear-gradient(180deg,rgba(255,45,85,.11),var(--bg2));
+  box-shadow:0 22px 60px rgba(255,45,85,.16)}
+.plan .tag{position:absolute;top:-13px;left:28px;font-family:var(--H);font-weight:800;
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:7px 14px;border-radius:999px;
+  background:linear-gradient(135deg,var(--live),#ff5e7d);color:#fff}
+.plan .tag.cy{background:linear-gradient(135deg,var(--cy),#0891b2);color:#04222a}
+.plan .qt{font-family:var(--H);font-weight:800;font-size:17px;letter-spacing:-.02em}
+.plan .qt span{display:block;font-size:13px;font-weight:500;color:var(--mist);letter-spacing:0;margin-top:3px}
+.plan .val{font-family:var(--H);font-weight:900;font-size:42px;letter-spacing:-.045em;line-height:1}
+.plan .val small{font-size:17px;font-weight:700;margin-right:4px;vertical-align:.45em}
+.plan .each{font-size:13.5px;color:var(--mist)}
+.plan .each b{color:var(--cy);font-weight:600}
+.plan ul{list-style:none;display:grid;gap:10px;font-size:14.5px;color:var(--mist);
+  padding-top:16px;border-top:1px solid var(--line)}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--cy);flex:none;font-weight:700}
+
+/* para quem */
+.fors{display:flex;flex-wrap:wrap;gap:11px}
+.for{padding:12px 19px;border-radius:999px;border:1px solid var(--line);
+  font-size:14.5px;font-weight:500;color:var(--mist);background:var(--bg2)}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:860px}
+details{border:1px solid var(--line);border-radius:18px;background:var(--bg2);overflow:hidden}
+summary{cursor:pointer;padding:22px 26px;font-family:var(--H);font-weight:700;font-size:17.5px;
+  letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:600;color:var(--mist);flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 26px 24px;color:var(--mist);font-size:15.5px}
+
+/* fechamento */
+.final{text-align:center;padding:96px 0 110px;
+  background:linear-gradient(180deg,transparent,rgba(255,45,85,.07))}
+.final h2{max-width:16ch;margin-inline:auto}
+.final p{color:var(--mist);max-width:54ch;margin:20px auto 0;font-size:18px}
+.final .hero-cta{justify-content:center;margin-top:36px}
+
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:13.5px;color:var(--mist)}
+.fgrid{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.fine{margin-top:20px;font-size:12.5px;line-height:1.65;color:#6f6a64;max-width:92ch}
+
+/* mobile */
+@media(max-width:980px){
+  .hero-grid,.proof,.prod{grid-template-columns:1fr;gap:32px}
+  .hero-grid .shot{order:-1;aspect-ratio:16/11}
+  .shot.light{aspect-ratio:4/3.4}
+  .versus{grid-template-columns:1fr}
+  .vs{padding:4px 0}
+  .steps,.plans{grid-template-columns:1fr}
+  .nav nav{display:none}
+  .nav .btn{display:none}
+  .burger{display:block}
+  .hero{padding:48px 0 64px}
+  section{padding:66px 0}
+  h1{font-size:clamp(34px,8.6vw,46px)}
+  .specs{grid-template-columns:1fr 1fr}
+  .btn-lg{width:100%;padding:17px 22px}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .glow{opacity:.5}
+}
+@media(max-width:420px){
+  .specs{grid-template-columns:1fr}
+}
+/* menu aberto no mobile */
+body.menu .nav nav{display:flex;position:absolute;top:70px;left:0;right:0;
+  flex-direction:column;gap:0;background:rgba(7,7,10,.97);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);padding:8px 4vw 16px}
+body.menu .nav nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><b>★</b> Primeiro Lugar</div>
+    <nav>
+      <a href="#como">Como funciona</a>
+      <a href="#prova">Por que funciona</a>
+      <a href="#produto">O produto</a>
+      <a href="#precos">Preços</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-p" href="#precos">Quero a minha</a>
+    <button class="burger" type="button" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Você em primeiro lugar no Google</div>
+      <h1>Seu concorrente não é melhor que você. Ele só tem <mark>mais avaliação</mark>.</h1>
+      <p class="lede">A plaquinha que fica no seu balcão e transforma cliente satisfeito em avaliação no Google. <b>O cliente aproxima o celular e cai direto na tela de avaliar.</b> Sem link, sem QR code, sem ficar pedindo.</p>
+
+      <div class="chips">
+        <span class="chip on">Funciona por aproximação (NFC)</span>
+        <span class="chip">Não precisa de app</span>
+        <span class="chip">Sem mensalidade</span>
+        <span class="chip">Pronta para usar</span>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-p btn-lg" href="#precos">Ver os kits e preços</a>
+        <a class="btn btn-g btn-lg" href="#como">Como funciona</a>
+      </div>
+
+      <div class="price-tag"><span>a partir de</span><strong>R$ 175,90</strong><span>à vista</span></div>
+    </div>
+
+    <figure class="shot hero-shot">
+      <img src="produto-ambiente.webp" alt="Plaquinha de avaliação sobre o balcão de uma cafeteria" width="1024" height="1024" fetchpriority="high">
+      <figcaption class="badge">
+        <i>⚡</i>
+        <p><b>8 segundos</b>É o tempo entre o cliente encostar o celular e a avaliação estar publicada.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">O problema real</div>
+      <h2>Ninguém escolhe o melhor. <em>Escolhe o mais bem avaliado.</em></h2>
+      <p>Quando alguém pesquisa o seu serviço na sua cidade, o Google mostra três negócios no topo do mapa. A pessoa não visita os três. Ela olha a nota, olha quantas avaliações tem, e liga para um.</p>
+    </div>
+
+    <div class="versus">
+      <div class="vcard bad">
+        <div class="who">O concorrente da esquina</div>
+        <div class="stars">★★★★★</div>
+        <div class="vnum">4,8 <small>· 214 avaliações</small></div>
+        <ul>
+          <li>Aparece primeiro no mapa</li>
+          <li>Passa confiança antes de atender</li>
+          <li>Recebe a ligação que era sua</li>
+          <li>Pode até cobrar mais caro</li>
+        </ul>
+      </div>
+
+      <div class="vs">VS</div>
+
+      <div class="vcard good">
+        <div class="who">Você, hoje</div>
+        <div class="stars">★★★★★</div>
+        <div class="vnum">5,0 <small>· 11 avaliações</small></div>
+        <ul>
+          <li>Nota melhor, mas aparece depois</li>
+          <li>Atende melhor e ninguém sabe</li>
+          <li>Depende de indicação boca a boca</li>
+          <li>Perde para quem só pediu mais</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Como funciona</div>
+      <h2>Três passos. <em>Nenhum deles é seu.</em></h2>
+      <p>Você configura uma vez, na hora que receber. Depois a plaquinha trabalha sozinha, todo dia, com todo cliente que entra.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <i>📍</i>
+        <h3>Deixe no balcão</h3>
+        <p>No caixa, na recepção, na mesa de atendimento. Onde o cliente já está parado esperando o troco ou a comanda.</p>
+      </div>
+      <div class="step hl">
+        <i>📲</i>
+        <h3>O cliente aproxima o celular</h3>
+        <p>Sem baixar nada, sem apontar câmera, sem digitar endereço. Encostou, abriu. Funciona em iPhone e Android.</p>
+      </div>
+      <div class="step">
+        <i>⭐</i>
+        <h3>Cai direto na avaliação</h3>
+        <p>A tela que abre já é a da sua empresa, com as estrelas prontas. O cliente só toca e escreve. Ou nem escreve, só dá as cinco.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA -->
+<section id="prova">
+  <div class="wrap proof">
+    <div>
+      <div class="eyebrow">Por que isso mexe no ranqueamento</div>
+      <h2>Distância você não controla. <em>Avaliação você controla.</em></h2>
+
+      <div class="quote">
+        <p>“Os resultados locais se baseiam principalmente em relevância, distância e popularidade. Avaliações positivas e respostas úteis podem ajudar sua empresa a se destacar.”</p>
+        <cite>— Google, central de ajuda do Perfil da Empresa</cite>
+      </div>
+
+      <p class="lede" style="margin-top:0">Dos três fatores que o Google usa, você só consegue mexer em dois. E o mais fácil de mexer, hoje, ainda de graça, é <b>quantas pessoas falam bem de você</b>.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><i>🎯</i><div><b>Relevância</b><span>Depende do seu perfil estar completo e na categoria certa. Dá para arrumar numa tarde.</span></div></div>
+      <div class="fact"><i>📏</i><div><b>Distância</b><span>É onde seu ponto fica em relação a quem pesquisa. Isso você não muda sem mudar de endereço.</span></div></div>
+      <div class="fact"><i>🏆</i><div><b>Popularidade</b><span>É aqui que a plaquinha entra. Volume e nota das avaliações pesam nesse fator — e é o único que cresce todo dia que você atende.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTO -->
+<section id="produto">
+  <div class="wrap prod">
+    <figure class="shot light">
+      <img src="produto-medidas.webp" alt="Medidas da plaquinha: 12 cm de altura, 7 cm de largura e base de 3,5 cm" width="1200" height="1200" loading="lazy">
+    </figure>
+    <div>
+      <div class="eyebrow">O produto</div>
+      <h2>Chega pronta. <em>Só encostar e usar.</em></h2>
+      <p class="lede">Impressa em 3D, acabamento fosco, com o chip NFC já programado para o seu perfil. Não tem bateria para trocar, não tem Wi-Fi para configurar, não tem app para instalar.</p>
+
+      <div class="specs">
+        <div class="spec"><div class="k">Altura</div><div class="v">12 cm</div></div>
+        <div class="spec"><div class="k">Largura</div><div class="v">7 cm</div></div>
+        <div class="spec"><div class="k">Base</div><div class="v">3,5 cm</div></div>
+        <div class="spec"><div class="k">Cores</div><div class="v">Preto e branco</div></div>
+      </div>
+
+      <div class="chips">
+        <span class="chip">Sem bateria</span>
+        <span class="chip">Sem mensalidade</span>
+        <span class="chip">iPhone e Android</span>
+        <span class="chip">Programada antes de enviar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section id="precos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Escolha o seu kit</div>
+      <h2>Quem tem mais de um ponto de contato, <em>coleta mais.</em></h2>
+      <p>A conta é simples: cada lugar onde o cliente para é uma chance de avaliação. Caixa, recepção e mesa coletam mais do que só o caixa.</p>
+    </div>
+
+    <div class="plans">
+      <div class="plan">
+        <div class="qt">1 unidade<span>Para testar no caixa</span></div>
+        <div class="val"><small>R$</small>175,90</div>
+        <div class="each">R$ 175,90 por unidade</div>
+        <ul>
+          <li>Chip NFC programado</li>
+          <li>Escolha a cor</li>
+          <li>Pronta para usar</li>
+        </ul>
+        <a class="btn btn-g" href="#contato">Quero 1 unidade</a>
+      </div>
+
+      <div class="plan top">
+        <div class="tag">Mais escolhido</div>
+        <div class="qt">2 unidades<span>Caixa + recepção</span></div>
+        <div class="val"><small>R$</small>289,90</div>
+        <div class="each">R$ 144,95 por unidade · <b>você economiza R$ 61,90</b></div>
+        <ul>
+          <li>Dois pontos de coleta</li>
+          <li>Pode misturar as cores</li>
+          <li>Chips programados</li>
+          <li>Pronta para usar</li>
+        </ul>
+        <a class="btn btn-p" href="#contato">Quero 2 unidades</a>
+      </div>
+
+      <div class="plan">
+        <div class="tag cy">Melhor valor</div>
+        <div class="qt">3 unidades<span>Cobre o atendimento inteiro</span></div>
+        <div class="val"><small>R$</small>379,90</div>
+        <div class="each">R$ 126,63 por unidade · <b>você economiza R$ 147,80</b></div>
+        <ul>
+          <li>Três pontos de coleta</li>
+          <li>Pode misturar as cores</li>
+          <li>Chips programados</li>
+          <li>Ideal para quem tem equipe</li>
+        </ul>
+        <a class="btn btn-g" href="#contato">Quero 3 unidades</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Para quem é</div>
+      <h2>Se o cliente entra no seu ponto, <em>funciona.</em></h2>
+    </div>
+    <div class="fors">
+      <span class="for">Restaurantes</span><span class="for">Bares</span><span class="for">Cafeterias</span>
+      <span class="for">Salões de beleza</span><span class="for">Barbearias</span><span class="for">Clínicas</span>
+      <span class="for">Consultórios</span><span class="for">Pet shops</span><span class="for">Academias</span>
+      <span class="for">Oficinas</span><span class="for">Lojas de roupa</span><span class="for">Óticas</span>
+      <span class="for">Imobiliárias</span><span class="for">Escritórios</span><span class="for">Hotéis e pousadas</span>
+      <span class="for">Lava-jatos</span><span class="for">Farmácias</span><span class="for">Estúdios de tatuagem</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="duvidas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Antes de você perguntar</div>
+      <h2>As dúvidas que todo mundo tem.</h2>
+    </div>
+
+    <div class="faq">
+      <details open>
+        <summary>O cliente precisa baixar algum aplicativo?</summary>
+        <p>Não. O NFC já vem de fábrica em praticamente todo celular dos últimos anos, iPhone e Android. O cliente encosta o aparelho na plaquinha e o navegador abre sozinho na página de avaliação.</p>
+      </details>
+      <details>
+        <summary>E se o celular do cliente for antigo e não tiver NFC?</summary>
+        <p>Aí ele não consegue pelo toque. É uma parcela pequena hoje, mas existe. Por isso a plaquinha não substitui o atendimento: ela facilita para a maioria, que é quem você vai deixar de perder.</p>
+      </details>
+      <details>
+        <summary>Isso garante que eu vou ficar em primeiro lugar?</summary>
+        <p>Não garante, e quem promete isso está mentindo. O Google pesa três coisas: relevância, distância e popularidade. A plaquinha age sobre a popularidade, que é o fator que você consegue construir. Distância ninguém muda. O que ela faz é tirar do seu caminho o motivo mais comum de ter poucas avaliações: ninguém pede, e quando pede, o cliente não acha o link.</p>
+      </details>
+      <details>
+        <summary>Posso escolher avaliação boa e barrar as ruins?</summary>
+        <p>Não, e isso é proposital. Filtrar avaliação é contra as regras do Google e dá suspensão de perfil. O que a plaquinha faz é dar a mesma facilidade para todo mundo — e, na prática, quem está satisfeito é a maioria silenciosa que nunca avaliava.</p>
+      </details>
+      <details>
+        <summary>Tem mensalidade?</summary>
+        <p>Não. Você paga a plaquinha uma vez. Não existe assinatura, renovação ou taxa de uso.</p>
+      </details>
+      <details>
+        <summary>Já vem configurada com o meu negócio?</summary>
+        <p>Sim. O chip é programado com o link de avaliação do seu perfil antes do envio. Você recebe, tira da embalagem e já está funcionando.</p>
+      </details>
+      <details>
+        <summary>E se eu mudar o nome ou o endereço da empresa?</summary>
+        <p>O link do seu perfil continua o mesmo, então a plaquinha segue funcionando. Se um dia precisar apontar para outro perfil, o chip pode ser regravado.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section class="final" id="contato">
+  <div class="wrap">
+    <div class="eyebrow" style="text-align:center">Chega de depender de sorte</div>
+    <h2>Todo cliente satisfeito que sai sem avaliar é um ponto que o concorrente ganha.</h2>
+    <p>Você já faz o trabalho difícil, que é atender bem. Falta só a parte fácil: deixar o cliente registrar isso antes de ir embora.</p>
+    <div class="hero-cta">
+      <a class="btn btn-p btn-lg" id="cta-wpp" href="#">Pedir a minha pelo WhatsApp</a>
+      <a class="btn btn-g btn-lg" href="#precos">Rever os kits</a>
+    </div>
+    <p style="font-size:14px;margin-top:22px">Resposta no mesmo dia · Envio para todo o Brasil</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="logo"><b>★</b> Primeiro Lugar</div>
+      <div>Avaliação por aproximação · Tecnologia NFC</div>
+    </div>
+    <p class="fine">
+      Produto independente, sem vínculo, patrocínio ou endosso do Google LLC. Google, Google Maps e Perfil da Empresa no Google são marcas do Google LLC, citadas aqui apenas para indicar a plataforma com a qual a plaquinha funciona.
+      A plaquinha facilita o acesso do cliente à página pública de avaliação do seu próprio perfil; ela não altera, filtra nem seleciona avaliações, e não há garantia de posição nos resultados de busca — o ranqueamento local depende de relevância, distância e popularidade, conforme critérios do próprio Google. Imagens meramente ilustrativas.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* ====== CONFIGURE AQUI ====== */
+var CONFIG = {
+  whatsapp: "5579999999999",                       // seu número com 55 e DDD, só números
+  mensagem: "Olá! Vi o site e quero a plaquinha de avaliação."
+};
+/* ============================ */
+
+(function(){
+  var a = document.getElementById('cta-wpp');
+  if (a) a.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(CONFIG.mensagem);
+
+  document.querySelectorAll('.plan a.btn').forEach(function(b){
+    var qt = b.textContent.replace(/\D+/g,'') || '1';
+    b.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' +
+      encodeURIComponent('Olá! Quero o kit de ' + qt + ' plaquinha' + (qt === '1' ? '' : 's') + ' de avaliação.');
+  });
+
+  var bg = document.querySelector('.burger');
+  if (bg) bg.addEventListener('click', function(){ document.body.classList.toggle('menu'); });
+  document.querySelectorAll('.nav nav a').forEach(function(l){
+    l.addEventListener('click', function(){ document.body.classList.remove('menu'); });
+  });
+})();
+</script>
+</body>
+</html>
