@@ -225,6 +225,20 @@ summary::after{content:"+";font-size:24px;font-weight:600;color:var(--mist);flex
 details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 26px 24px;color:var(--mist);font-size:15.5px}
 
+/* atendimento humano, antes do fechamento */
+.human{border:1px solid var(--line);border-radius:22px;background:var(--bg2);
+  padding:28px 30px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;
+  max-width:860px}
+.human img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;
+  border:2px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.human .who{font-family:var(--H);font-weight:800;font-size:17px;letter-spacing:-.02em;margin-bottom:3px}
+.human .role{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cy);font-weight:600;margin-bottom:12px}
+.human p{font-size:15px;color:var(--mist)}
+@media(max-width:620px){
+  .human{grid-template-columns:1fr;gap:16px;padding:24px;text-align:left}
+}
+
 /* fechamento */
 .final{text-align:center;padding:96px 0 110px;
   background:linear-gradient(180deg,transparent,rgba(255,45,85,.07))}
@@ -560,6 +574,20 @@ body.menu .nav nav a{padding:14px 0;border-bottom:1px solid var(--line);font-siz
         <summary>E se eu mudar o nome ou o endereço da empresa?</summary>
         <p>O link do seu perfil continua o mesmo, então a plaquinha segue funcionando. Se um dia precisar apontar para outro perfil, o chip pode ser regravado.</p>
       </details>
+    </div>
+  </div>
+</section>
+
+<!-- ATENDIMENTO -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="human">
+      <img src="atendimento.png" alt="Responsável pelo atendimento da NFC-Scale" width="76" height="76" loading="lazy">
+      <div>
+        <div class="role">Atendimento NFC-Scale</div>
+        <div class="who">Sua placa não sai daqui sem estar programada</div>
+        <p>Depois da compra a gente pede o link do seu Perfil da Empresa, grava no chip e só então envia. Se travar alguma coisa na hora de usar, tem gente de verdade do outro lado para resolver — não é formulário automático.</p>
+      </div>
     </div>
   </div>
 </section>
