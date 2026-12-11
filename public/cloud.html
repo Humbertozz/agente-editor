@@ -128,8 +128,12 @@ header{position:sticky;top:0;z-index:60;background:rgba(233,239,247,.9);
 .shead h2{margin-top:10px}
 
 /* planos */
+.switches{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nota-moeda{font-size:.86rem;color:var(--ink-500);margin:-18px 0 var(--space-lg)}
+.switch.moeda button[aria-pressed=true]{background:var(--accent-500)}
 .switch{display:inline-flex;gap:4px;background:var(--surface-chip);border:1px solid var(--line-soft);
   border-radius:999px;padding:5px;margin-bottom:var(--space-lg)}
+.switches .switch{margin-bottom:var(--space-lg)}
 .switch button{font-family:var(--S);font-weight:600;font-size:.9rem;padding:9px 22px;border-radius:999px;
   border:0;background:transparent;color:var(--ink-500);cursor:pointer;transition:.18s}
 .switch button[aria-pressed=true]{background:var(--navy-900);color:#fff}
@@ -312,7 +316,7 @@ footer ul a:hover{color:#fff}
       <div>
         <div class="label">Windows Server · Cloud no Brasil</div>
         <h1 style="margin-top:14px">Windows Server no Brasil <b>sem susto na fatura</b></h1>
-        <p class="lead">Licença inclusa. Preço fixo em reais. Sem câmbio.</p>
+        <p class="lead">Licença inclusa. Preço que não muda na renovação.</p>
         <p class="sub">Windows Server em cloud estrangeira fica caro: o dólar sobe e a fatura acompanha. Aqui você paga em reais, com disco SSD NVMe, o mesmo valor na renovação e suporte que responde em português.</p>
 
         <div class="hero-cta">
@@ -322,7 +326,7 @@ footer ul a:hover{color:#fff}
 
         <div class="chips">
           <span class="chip">🪟 Licença Windows inclusa</span>
-          <span class="chip">💵 Preço fixo em reais</span>
+          <span class="chip">💵 Reais ou dólar</span>
           <span class="chip">⚡ SSD NVMe</span>
           <span class="chip">🔓 Sem fidelidade</span>
         </div>
@@ -370,20 +374,27 @@ footer ul a:hover{color:#fff}
     <div class="shead">
       <div class="label">Escolha seu plano</div>
       <h2>Escolha seu plano Windows <br>e ative hoje</h2>
-      <p class="sub">Preço fixo em reais, sem fidelidade. Prefere anual? Economize 40%.</p>
+      <p class="sub">Escolha a moeda e o ciclo. Sem fidelidade — no anual, 40% de desconto.</p>
     </div>
 
-    <div class="switch" role="group" aria-label="Ciclo de pagamento">
-      <button type="button" data-ciclo="m" aria-pressed="true">Mensal</button>
-      <button type="button" data-ciclo="a" aria-pressed="false">Anual (-40%)</button>
+    <div class="switches">
+      <div class="switch" role="group" aria-label="Ciclo de pagamento">
+        <button type="button" data-ciclo="m" aria-pressed="true">Mensal</button>
+        <button type="button" data-ciclo="a" aria-pressed="false">Anual (-40%)</button>
+      </div>
+      <div class="switch moeda" role="group" aria-label="Moeda">
+        <button type="button" data-moeda="brl" aria-pressed="true">R$ BRL</button>
+        <button type="button" data-moeda="usd" aria-pressed="false">US$ USD</button>
+      </div>
     </div>
+    <p class="nota-moeda" id="notaMoeda">Cobrança em reais, sem IOF e sem variação cambial.</p>
 
     <div class="plans">
       <div class="plan">
         <div class="tier">Windows</div>
         <div class="pname">Build</div>
-        <div class="plan-val" data-m="169,95" data-a="1.219,00"><small>R$ </small><span>169,95</span><small class="per">/mês</small></div>
-        <div class="save" data-m="" data-a="R$ 101,58/mês · economize R$ 820,40"></div>
+        <div class="plan-val" data-brl-m="169,95" data-brl-a="1.219,00" data-usd-m="31.90" data-usd-a="229.00"><small class="cur">R$ </small><span>169,95</span><small class="per">/mês</small></div>
+        <div class="save" data-brl-m="" data-brl-a="R$ 101,58/mês · economize R$ 820,40" data-usd-m="" data-usd-a="US$ 19.08/mês · economize US$ 153.80"></div>
         <ul>
           <li><s>✓</s> 2 núcleos vCPU</li>
           <li><s>✓</s> 6 GB de memória RAM</li>
@@ -398,8 +409,8 @@ footer ul a:hover{color:#fff}
       <div class="plan">
         <div class="tier">Windows</div>
         <div class="pname">Grow</div>
-        <div class="plan-val" data-m="259,95" data-a="1.869,00"><small>R$ </small><span>259,95</span><small class="per">/mês</small></div>
-        <div class="save" data-m="" data-a="R$ 155,75/mês · economize R$ 1.250,40"></div>
+        <div class="plan-val" data-brl-m="259,95" data-brl-a="1.869,00" data-usd-m="48.90" data-usd-a="349.00"><small class="cur">R$ </small><span>259,95</span><small class="per">/mês</small></div>
+        <div class="save" data-brl-m="" data-brl-a="R$ 155,75/mês · economize R$ 1.250,40" data-usd-m="" data-usd-a="US$ 29.08/mês · economize US$ 237.80"></div>
         <ul>
           <li><s>✓</s> 4 núcleos vCPU</li>
           <li><s>✓</s> 8 GB de memória RAM</li>
@@ -415,8 +426,8 @@ footer ul a:hover{color:#fff}
         <div class="flag">Mais vendido</div>
         <div class="tier">Windows</div>
         <div class="pname">Scale</div>
-        <div class="plan-val" data-m="389,95" data-a="2.799,00"><small>R$ </small><span>389,95</span><small class="per">/mês</small></div>
-        <div class="save" data-m="" data-a="R$ 233,25/mês · economize R$ 1.880,40"></div>
+        <div class="plan-val" data-brl-m="389,95" data-brl-a="2.799,00" data-usd-m="72.90" data-usd-a="519.00"><small class="cur">R$ </small><span>389,95</span><small class="per">/mês</small></div>
+        <div class="save" data-brl-m="" data-brl-a="R$ 233,25/mês · economize R$ 1.880,40" data-usd-m="" data-usd-a="US$ 43.25/mês · economize US$ 355.80"></div>
         <ul>
           <li><s>✓</s> 6 núcleos vCPU</li>
           <li><s>✓</s> 12 GB de memória RAM</li>
@@ -431,8 +442,8 @@ footer ul a:hover{color:#fff}
       <div class="plan">
         <div class="tier">Windows</div>
         <div class="pname">Enterprise</div>
-        <div class="plan-val" data-m="539,95" data-a="3.879,00"><small>R$ </small><span>539,95</span><small class="per">/mês</small></div>
-        <div class="save" data-m="" data-a="R$ 323,25/mês · economize R$ 2.600,40"></div>
+        <div class="plan-val" data-brl-m="539,95" data-brl-a="3.879,00" data-usd-m="99.90" data-usd-a="719.00"><small class="cur">R$ </small><span>539,95</span><small class="per">/mês</small></div>
+        <div class="save" data-brl-m="" data-brl-a="R$ 323,25/mês · economize R$ 2.600,40" data-usd-m="" data-usd-a="US$ 59.92/mês · economize US$ 479.80"></div>
         <ul>
           <li><s>✓</s> 8 núcleos vCPU</li>
           <li><s>✓</s> 16 GB de memória RAM</li>
@@ -548,7 +559,7 @@ footer ul a:hover{color:#fff}
       <div class="spec"><div class="k">Sistema</div><div class="v">Windows Server 2019 · 2022 · 2025</div></div>
       <div class="spec"><div class="k">Armazenamento</div><div class="v">SSD NVMe</div></div>
       <div class="spec"><div class="k">Licenciamento</div><div class="v">Incluso no plano</div></div>
-      <div class="spec"><div class="k">Cobrança</div><div class="v">Em reais, sem câmbio</div></div>
+      <div class="spec"><div class="k">Cobrança</div><div class="v">Reais ou dólar</div></div>
       <div class="spec"><div class="k">Fidelidade</div><div class="v">Nenhuma</div></div>
       <a class="btn btn-d btn-full" style="margin-top:18px" href="#contato">Solicitar proposta</a>
     </aside>
@@ -590,11 +601,11 @@ footer ul a:hover{color:#fff}
   <div class="wrap">
     <div class="shead">
       <div class="label">Sem câmbio, sem surpresa</div>
-      <h2>Chega de pagar caro por Windows <br>lá fora com fatura em dólar</h2>
-      <p class="sub">Pague em reais, com nota fiscal, e cancele quando quiser — sem negociar licença, plano ou contrato separado.</p>
+      <h2>Sem reajuste escondido <br>e sem surpresa na renovação</h2>
+      <p class="sub">Pague na moeda que preferir, com nota fiscal, e cancele quando quiser — sem negociar licença, plano ou contrato separado.</p>
     </div>
     <div class="trio">
-      <div class="tcard"><i>💳</i><h3>Pagamento simplificado</h3><p>PIX, boleto ou cartão de crédito, com cobrança em reais.</p></div>
+      <div class="tcard"><i>💳</i><h3>Pagamento simplificado</h3><p>PIX, boleto ou cartão de crédito, em reais ou em dólar.</p></div>
       <div class="tcard"><i>✅</i><h3>Sem reajuste na renovação</h3><p>O preço que você contrata é o preço que você paga no próximo ciclo. Sem letra miúda.</p></div>
       <div class="tcard"><i>📄</i><h3>Nota fiscal</h3><p>NF-e emitida a cada fatura, sem precisar pedir.</p></div>
     </div>
@@ -653,7 +664,7 @@ footer ul a:hover{color:#fff}
           <text x="40" y="24.4" font-family="Sora,sans-serif" font-size="21" font-weight="800"
                 letter-spacing="-1.1" fill="#ffffff">nuvex</text>
         </svg>
-        <p>Cloud Windows para operação empresarial, com licença inclusa, cobrança em reais e suporte em português.</p>
+        <p>Cloud Windows para operação empresarial, com licença inclusa, cobrança em reais ou dólar e suporte em português.</p>
       </div>
       <div>
         <h5>Produtos</h5>
@@ -684,12 +695,12 @@ footer ul a:hover{color:#fff}
 
     <div class="fbot">
       <span>© 2026 Nuvex. Todos os direitos reservados.</span>
-      <span>Cloud Windows · Cobrança em reais</span>
+      <span>Cloud Windows · Reais ou dólar</span>
     </div>
 
     <p class="legal">
       Windows e Windows Server são marcas da Microsoft Corporation, citadas para indicar o sistema operacional licenciado e disponibilizado nos planos. Nuvex é um serviço independente, sem vínculo ou endosso da Microsoft.
-      As telas de painel e de acesso remoto exibidas nesta página são demonstrações ilustrativas, com dados de um servidor de exemplo. Valores em reais, sem incidência de variação cambial.
+      As telas de painel e de acesso remoto exibidas nesta página são demonstrações ilustrativas, com dados de um servidor de exemplo. Os valores em dólar são convertidos a partir da tabela em reais e servem de referência: a cobrança efetiva pode variar conforme o câmbio e os encargos do meio de pagamento no dia da compra.
     </p>
   </div>
 </footer>
@@ -712,22 +723,40 @@ footer ul a:hover{color:#fff}
     });
   });
 
-  // alterna mensal / anual
+  // moeda + ciclo
+  var estado = { moeda: 'brl', ciclo: 'm' };
+  var SIMBOLO = { brl: 'R$ ', usd: 'US$ ' };
+  var NOTA = {
+    brl: 'Cobrança em reais, sem IOF e sem variação cambial.',
+    usd: 'Valores de referência em dólar, convertidos da tabela em reais. A cobrança no cartão pode variar com o câmbio do dia.'
+  };
+
+  function pintar(){
+    var chave = estado.moeda + '-' + estado.ciclo;
+    document.querySelectorAll('.plan-val').forEach(function(v){
+      v.querySelector('span').textContent = v.dataset[estado.moeda + (estado.ciclo === 'm' ? 'M' : 'A')];
+      v.querySelector('.cur').textContent = SIMBOLO[estado.moeda];
+      v.querySelector('.per').textContent = estado.ciclo === 'm' ? '/mês' : '/ano';
+    });
+    document.querySelectorAll('.save').forEach(function(s){
+      s.textContent = s.dataset[estado.moeda + (estado.ciclo === 'm' ? 'M' : 'A')] || '';
+    });
+    var nota = document.getElementById('notaMoeda');
+    if (nota) nota.textContent = NOTA[estado.moeda];
+  }
+
   document.querySelectorAll('.switch button').forEach(function(b){
     b.addEventListener('click', function(){
-      var ciclo = b.dataset.ciclo;
-      document.querySelectorAll('.switch button').forEach(function(x){
+      var grupo = b.dataset.ciclo ? 'ciclo' : 'moeda';
+      estado[grupo] = b.dataset.ciclo || b.dataset.moeda;
+      b.parentElement.querySelectorAll('button').forEach(function(x){
         x.setAttribute('aria-pressed', String(x === b));
       });
-      document.querySelectorAll('.plan-val').forEach(function(v){
-        v.querySelector('span').textContent = v.dataset[ciclo === 'm' ? 'm' : 'a'];
-        v.querySelector('.per').textContent = ciclo === 'm' ? '/mês' : '/ano';
-      });
-      document.querySelectorAll('.save').forEach(function(s){
-        s.textContent = s.dataset[ciclo === 'm' ? 'm' : 'a'];
-      });
+      pintar();
     });
   });
+  pintar();
+
 })();
 </script>
 </body>
