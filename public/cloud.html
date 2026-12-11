@@ -379,8 +379,8 @@ footer ul a:hover{color:#fff}
 
     <div class="switches">
       <div class="switch" role="group" aria-label="Ciclo de pagamento">
-        <button type="button" data-ciclo="m" aria-pressed="true">Mensal</button>
-        <button type="button" data-ciclo="a" aria-pressed="false">Anual</button>
+        <button type="button" data-ciclo="m" aria-pressed="false">Mensal</button>
+        <button type="button" data-ciclo="a" aria-pressed="true">Anual</button>
       </div>
       <div class="switch moeda" role="group" aria-label="Moeda">
         <button type="button" data-moeda="brl" aria-pressed="true">R$ BRL</button>
@@ -393,7 +393,7 @@ footer ul a:hover{color:#fff}
       <div class="plan">
         <div class="tier">Windows</div>
         <div class="pname">Build</div>
-        <div class="plan-val" data-brl-m="169,95" data-brl-a="1.588,90" data-usd-m="31.90" data-usd-a="289.00"><small class="cur">R$ </small><span>169,95</span><small class="per">/mês</small></div>
+        <div class="plan-val" data-brl-m="169,95" data-brl-a="1.588,90" data-usd-m="31.90" data-usd-a="289.00"><small class="cur">R$ </small><span>1.588,90</span><small class="per">/ano</small></div>
         <div class="save" data-brl-m="" data-brl-a="R$ 132,41/mês · economize R$ 450,50" data-usd-m="" data-usd-a="US$ 24.08/mês · economize US$ 93.80"></div>
         <ul>
           <li><s>✓</s> 2 núcleos vCPU</li>
@@ -409,7 +409,7 @@ footer ul a:hover{color:#fff}
       <div class="plan">
         <div class="tier">Windows</div>
         <div class="pname">Grow</div>
-        <div class="plan-val" data-brl-m="259,95" data-brl-a="1.766,75" data-usd-m="48.90" data-usd-a="319.00"><small class="cur">R$ </small><span>259,95</span><small class="per">/mês</small></div>
+        <div class="plan-val" data-brl-m="259,95" data-brl-a="1.766,75" data-usd-m="48.90" data-usd-a="319.00"><small class="cur">R$ </small><span>1.766,75</span><small class="per">/ano</small></div>
         <div class="save" data-brl-m="" data-brl-a="R$ 147,23/mês · economize R$ 1.352,65" data-usd-m="" data-usd-a="US$ 26.58/mês · economize US$ 267.80"></div>
         <ul>
           <li><s>✓</s> 4 núcleos vCPU</li>
@@ -426,7 +426,7 @@ footer ul a:hover{color:#fff}
         <div class="flag">Mais vendido</div>
         <div class="tier">Windows</div>
         <div class="pname">Scale</div>
-        <div class="plan-val" data-brl-m="389,95" data-brl-a="2.099,90" data-usd-m="72.90" data-usd-a="379.00"><small class="cur">R$ </small><span>389,95</span><small class="per">/mês</small></div>
+        <div class="plan-val" data-brl-m="389,95" data-brl-a="2.099,90" data-usd-m="72.90" data-usd-a="379.00"><small class="cur">R$ </small><span>2.099,90</span><small class="per">/ano</small></div>
         <div class="save" data-brl-m="" data-brl-a="R$ 174,99/mês · economize R$ 2.579,50" data-usd-m="" data-usd-a="US$ 31.58/mês · economize US$ 495.80"></div>
         <ul>
           <li><s>✓</s> 6 núcleos vCPU</li>
@@ -442,7 +442,7 @@ footer ul a:hover{color:#fff}
       <div class="plan">
         <div class="tier">Windows</div>
         <div class="pname">Enterprise</div>
-        <div class="plan-val" data-brl-m="539,95" data-brl-a="2.890,90" data-usd-m="99.90" data-usd-a="529.00"><small class="cur">R$ </small><span>539,95</span><small class="per">/mês</small></div>
+        <div class="plan-val" data-brl-m="539,95" data-brl-a="2.890,90" data-usd-m="99.90" data-usd-a="529.00"><small class="cur">R$ </small><span>2.890,90</span><small class="per">/ano</small></div>
         <div class="save" data-brl-m="" data-brl-a="R$ 240,91/mês · economize R$ 3.588,50" data-usd-m="" data-usd-a="US$ 44.08/mês · economize US$ 669.80"></div>
         <ul>
           <li><s>✓</s> 8 núcleos vCPU</li>
@@ -724,7 +724,7 @@ footer ul a:hover{color:#fff}
   });
 
   // moeda + ciclo
-  var estado = { moeda: 'brl', ciclo: 'm' };
+  var estado = { moeda: 'brl', ciclo: 'a' };
   var SIMBOLO = { brl: 'R$ ', usd: 'US$ ' };
   var NOTA = {
     brl: 'Cobrança em reais, sem IOF e sem variação cambial.',
