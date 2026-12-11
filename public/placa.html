@@ -270,13 +270,18 @@ footer ul a:hover{color:#fff}
 }
 @media(max-width:860px){
   .nav nav,.nav .right .pill-live{display:none}
-  .burger{display:block}
-  .nav{height:68px}
+  .burger{display:block;margin-left:0}
+  .nav{height:64px;gap:10px}
+  .logo{font-size:1.02rem;white-space:nowrap}
+  .logo i{width:28px;height:28px;font-size:13px}
+  .nav .right{gap:8px}
+  .nav .right .btn{padding:10px 14px;font-size:.84rem;white-space:nowrap}
   .plans,.mech,.trio,.faq,.flow{grid-template-columns:1fr}
-  .hero-grid .shot{order:-1}
+  .hero-grid{gap:26px}
+  body.menu .nav nav{top:64px}
   .strip{flex-direction:column;align-items:stretch}
   .strip .acts .btn{flex:1}
-  body.menu .nav nav{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;
+  body.menu .nav nav{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;
     gap:0;background:var(--white);border-bottom:1px solid var(--line);padding:6px 18px 14px}
   body.menu .nav nav a{padding:13px 0;border-bottom:1px solid var(--line-soft)}
 }
