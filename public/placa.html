@@ -3,301 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NFC-Scale · A plaquinha que enche seu Google de avaliação</title>
-<meta name="description" content="Seu cliente aproxima o celular e cai direto na tela de avaliação do seu Google. Sem link, sem QR code, sem pedir. A partir de R$ 175,90.">
-<meta name="theme-color" content="#07070a">
+<title>NFC-Scale · Plaquinha de avaliação por aproximação para o Google</title>
+<meta name="description" content="Seu cliente encosta o celular e cai direto na avaliação do seu negócio no Google. Sem app, sem QR code, sem mensalidade. Kits a partir de R$ 175,90.">
+<meta name="theme-color" content="#e9eff7">
 <meta property="og:title" content="Seu concorrente não é melhor. Ele só tem mais avaliação.">
 <meta property="og:description" content="A plaquinha NFC que transforma cliente satisfeito em avaliação no Google — em 8 segundos.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07070a; --bg2:#0e0e14; --fg:#f4f1ec; --mist:#a39d95;
-  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
-  --live:#ff2d55; --vi:#a855f7; --cy:#22d3ee;
-  --H:Outfit,'Inter Display',Inter,sans-serif;
-  --wrap:1180px;
+  --white:#ffffff;
+  --bg-page:#e9eff7; --bg-card:#f8fbff;
+  --surface-chip:#edf4fc; --surface-tint:#f9fcff; --surface-tint-blue:#eaf3ff;
+  --accent-400:#4b89f8; --accent-500:#2f6fe8;
+  --brand-500:#2a68a6; --brand-600:#1b5083; --brand-700:#133f66;
+  --ink-900:#0f2139; --ink-800:#1d3554; --ink-700:#2f4c72; --ink-500:#4f6788;
+  --navy-800:#122c47; --navy-850:#0c2138; --navy-900:#07172a;
+  --line:#c6d8eb; --line-card:#c9dcee; --line-soft:#d8e6f3; --line-plan:#bdd2e8;
+  --success:#10b981; --warning:#d97706;
+  --grad-card:linear-gradient(180deg,var(--white) 0%,#f6faff 100%);
+  --grad-card-soft:linear-gradient(180deg,var(--white) 0%,#f5faff 100%);
+  --radius-lg:24px; --radius-md:18px; --radius-sm:12px;
+  --shadow-sm:0 10px 24px rgba(8,28,50,.08);
+  --shadow-md:0 16px 40px rgba(8,28,50,.12);
+  --container:min(1220px,calc(100% - 36px));
+  --space-section:clamp(68px,8vw,108px);
+  --space-lg:32px; --space-md:20px; --space-sm:14px; --space-xs:8px;
+  --tracking-display:-.018em; --tracking-label:.08em;
+  --S:Sora,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  background:var(--bg);color:var(--fg);
-  font:400 17px/1.65 Inter,system-ui,sans-serif;
+  background:var(--bg-page);color:var(--ink-800);
+  font:400 16px/1.68 "Public Sans","Segoe UI",sans-serif;
   overflow-x:hidden;
 }
 img{max-width:100%;display:block;height:auto}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(var(--wrap),92vw);margin-inline:auto}
-.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
+.wrap{width:var(--container);margin-inline:auto}
+section{padding-block:var(--space-section)}
 
-/* brilho de fundo */
-.glow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.75}
-.glow i{position:absolute;border-radius:50%;filter:blur(110px);display:block}
-.g1{width:620px;height:620px;background:rgba(255,45,85,.22);top:-240px;left:-140px}
-.g2{width:560px;height:560px;background:rgba(168,85,247,.20);top:18%;right:-220px}
-.g3{width:520px;height:520px;background:rgba(34,211,238,.10);bottom:4%;left:35%}
-main,header{position:relative;z-index:1}
+h1,h2,h3,h4,.num,.plan-val{font-family:var(--S);letter-spacing:var(--tracking-display);color:var(--ink-900)}
+h1{font-size:clamp(2rem,3.5vw,3.3rem);font-weight:700;line-height:1.1}
+h1 b{color:var(--accent-500);font-weight:700}
+h2{font-size:clamp(1.45rem,2.1vw,2.2rem);font-weight:700;line-height:1.18}
+h3{font-size:1.36rem;font-weight:700;line-height:1.3}
+h4{font-size:1.02rem;font-weight:700;line-height:1.35}
+.label{font-family:var(--S);font-size:.75rem;font-weight:600;letter-spacing:var(--tracking-label);
+  text-transform:uppercase;color:var(--brand-500)}
+.lead{font-size:1.02rem;color:var(--ink-700);font-weight:600}
+p.sub{color:var(--ink-500);font-size:1rem;margin-top:var(--space-sm)}
 
-/* navegação */
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);
-  background:rgba(7,7,10,.78);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:30px;height:70px}
-.logo{font-family:var(--H);font-weight:900;font-size:19px;letter-spacing:-.04em;display:flex;align-items:center;gap:9px}
-.logo b{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;
-  background:linear-gradient(135deg,var(--live),var(--vi));font-size:14px;color:#fff}
-.nav nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;color:var(--mist);font-weight:500}
-.nav nav a:hover{color:var(--fg)}
+/* ---------- botões ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:13px 24px;border-radius:999px;font-family:var(--H);font-weight:800;
-  font-size:15px;letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;
-  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.btn-p{background:linear-gradient(135deg,var(--live),#ff5e7d);color:#fff;
-  box-shadow:0 10px 34px rgba(255,45,85,.34)}
-.btn-p:hover{box-shadow:0 14px 42px rgba(255,45,85,.46)}
-.btn-g{background:transparent;color:var(--fg);border-color:var(--line2)}
-.btn-g:hover{border-color:var(--fg);background:rgba(255,255,255,.04)}
-.btn-lg{padding:17px 32px;font-size:17px}
-.nav .btn{margin-left:4px}
-.burger{display:none;margin-left:auto;background:none;border:0;color:var(--fg);font-size:26px;cursor:pointer}
+  font-family:var(--S);font-weight:600;font-size:.95rem;letter-spacing:-.01em;
+  padding:14px 22px;border-radius:var(--radius-sm);border:1px solid transparent;
+  cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--accent-500);color:#fff;box-shadow:0 8px 20px rgba(47,111,232,.26)}
+.btn-p:hover{background:var(--accent-400);box-shadow:0 12px 26px rgba(47,111,232,.34)}
+.btn-g{background:var(--white);color:var(--ink-900);border-color:var(--line)}
+.btn-g:hover{border-color:var(--line-focus,#92b7dd);background:var(--surface-tint)}
+.btn-d{background:var(--navy-900);color:#fff}
+.btn-d:hover{background:var(--navy-800)}
+.btn-full{width:100%}
 
-/* chips e rótulos */
-.eyebrow{font-family:var(--H);font-weight:800;font-size:11.5px;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--live);margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-.chip{font-size:13px;font-weight:600;padding:8px 15px;border-radius:999px;
-  border:1px solid var(--line2);color:var(--mist)}
-.chip.on{border-color:rgba(34,211,238,.45);color:var(--cy);background:rgba(34,211,238,.07)}
+/* ---------- navegação ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(233,239,247,.9);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav{display:flex;align-items:center;gap:var(--space-lg);height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--S);font-weight:800;
+  font-size:1.2rem;letter-spacing:-.03em;color:var(--ink-900)}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;font-style:normal;
+  background:linear-gradient(135deg,var(--accent-500),var(--brand-600));color:#fff;font-size:15px}
+.nav nav{display:flex;gap:26px;font-size:.95rem;font-weight:500;color:var(--ink-700)}
+.nav nav a:hover{color:var(--accent-500)}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.pill-live{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;
+  background:var(--white);border:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--ink-700)}
+.pill-live s{width:8px;height:8px;border-radius:50%;background:var(--success);text-decoration:none}
+.burger{display:none;margin-left:auto;background:none;border:0;color:var(--ink-900);font-size:24px;cursor:pointer}
 
-/* hero */
-.hero{padding:62px 0 74px;position:relative;perspective:1500px}
-/* a placa ao fundo, inclinada no espaco, dando profundidade a dobra */
-.hero-3d{position:absolute;inset:-10% -5% 0;overflow:hidden;pointer-events:none;z-index:0}
-.hero-3d img{position:absolute;right:-14%;top:46%;width:min(1180px,106vw);
-  transform:translate3d(0,-50%,0) rotateY(-26deg) rotateX(7deg) rotateZ(-2.5deg) scale(1.1);
-  opacity:.26;filter:saturate(.7) contrast(1.08) brightness(.92);
-  -webkit-mask-image:radial-gradient(ellipse 62% 70% at 58% 50%,#000 28%,transparent 74%);
-  mask-image:radial-gradient(ellipse 62% 70% at 58% 50%,#000 28%,transparent 74%);
-  will-change:transform}
-.hero-grid{position:relative;z-index:1}
-/* a foto principal tambem ganha eixo, como se estivesse na cena */
-.hero-shot{transform:rotateY(-7deg) rotateX(2deg);transform-origin:left center;
-  box-shadow:-18px 34px 90px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.05);
-  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.hero-shot:hover{transform:rotateY(-3deg) rotateX(1deg)}
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-xs)}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600;color:var(--ink-700);
+  background:var(--surface-chip);border:1px solid var(--line-soft);padding:8px 14px;border-radius:999px}
+.chip b{color:var(--accent-500);font-weight:700}
 
-/* faixa do mecanismo, logo abaixo da dobra */
-.mech{border-block:1px solid var(--line);background:rgba(14,14,20,.6);padding:30px 0!important}
-.mech .wrap{display:grid;grid-template-columns:auto repeat(3,1fr);gap:26px;align-items:center}
-.mech .t{font-family:var(--H);font-weight:800;font-size:14px;letter-spacing:-.01em;max-width:17ch;color:var(--mist)}
-.mech .t b{color:var(--fg);display:block;font-size:16px;margin-bottom:3px}
-.mf{display:flex;gap:13px;align-items:flex-start}
-.mf i{font-style:normal;font-family:var(--H);font-weight:900;font-size:13px;flex:none;
-  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
-  background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--mist)}
-.mf b{font-family:var(--H);font-weight:800;font-size:15px;display:block;margin-bottom:2px}
-.mf span{font-size:13px;color:var(--mist);line-height:1.5}
-.mf.on i{background:linear-gradient(135deg,var(--live),#ff5e7d);color:#fff;border-color:transparent}
-.mf.on b{color:var(--live)}
-.mf.off b,.mf.off span{opacity:.52}
-.hero-grid{display:grid;grid-template-columns:1.14fr .86fr;gap:52px;align-items:center}
-h1{font-family:var(--H);font-weight:900;font-size:clamp(40px,5.1vw,70px);
-  line-height:.98;letter-spacing:-.045em}
-h1 mark{background:linear-gradient(135deg,var(--live),#ff6b88);color:#fff;
-  padding:0 .16em;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mist);margin-top:24px;max-width:50ch}
-.lede b{color:var(--fg);font-weight:600}
-.hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px;align-items:center}
-.price-tag{display:flex;align-items:baseline;gap:9px;margin-top:30px}
-.price-tag span{font-size:13.5px;color:var(--mist);font-weight:500}
-.price-tag strong{font-family:var(--H);font-weight:900;font-size:36px;letter-spacing:-.04em}
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(44px,5vw,76px) var(--space-section)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,60px);align-items:center}
+.hero .lead{margin-top:var(--space-md)}
+.hero p.sub{max-width:52ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--space-lg)}
+.hero .chips{margin-top:var(--space-md)}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-sm);margin-top:var(--space-lg)}
+.fcard{background:var(--grad-card);border:1px solid var(--line-card);border-radius:var(--radius-md);
+  padding:18px 18px 20px}
+.fcard h4{margin-bottom:6px}
+.fcard p{font-size:.9rem;color:var(--ink-500);line-height:1.55}
 
-.shot{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);
-  background:var(--bg2);box-shadow:0 26px 64px rgba(0,0,0,.55)}
+.shot{position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--line-card);background:var(--white);box-shadow:var(--shadow-md);aspect-ratio:4/3.3}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:52% 46%}
-.shot.hero-shot{aspect-ratio:4/3.1}
-/* a foto de medidas tem fundo branco: vira um cartao claro de proposito */
-.shot.light{aspect-ratio:4/3;background:#fff;padding:14px;border-color:rgba(255,255,255,.14)}
-.shot.light img{object-fit:contain}
-.shot.light::after{display:none}
-.shot::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 58%,rgba(7,7,10,.5))}
-.badge{position:absolute;z-index:2;bottom:18px;left:18px;right:18px;
-  display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;
-  background:rgba(7,7,10,.82);backdrop-filter:blur(14px);border:1px solid var(--line2)}
-.badge i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;flex:none;
-  background:linear-gradient(135deg,var(--cy),#0891b2);font-style:normal;font-size:18px}
-.badge p{font-size:14px;line-height:1.4}
-.badge p b{font-family:var(--H);font-weight:800;display:block;font-size:15px}
+.shot .tagbox{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:12px;align-items:center;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid var(--line-soft);
+  border-radius:var(--radius-md);padding:13px 15px;box-shadow:var(--shadow-sm)}
+.shot .tagbox i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;flex:none;
+  background:var(--surface-tint-blue);color:var(--accent-500);font-style:normal;font-size:17px}
+.shot .tagbox b{font-family:var(--S);font-size:.95rem;display:block;color:var(--ink-900)}
+.shot .tagbox span{font-size:.84rem;color:var(--ink-500);line-height:1.45}
 
-/* seções */
-section{padding:78px 0}
-.sec-head{max-width:720px;margin-bottom:44px}
-h2{font-family:var(--H);font-weight:900;font-size:clamp(30px,3.7vw,50px);
-  line-height:1.02;letter-spacing:-.04em}
-h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;
-  color:var(--live);letter-spacing:-.01em}
-.sec-head p{color:var(--mist);margin-top:18px;font-size:18px}
+/* ---------- cabeçalho de seção ---------- */
+.shead{max-width:60ch;margin-bottom:var(--space-lg)}
+.shead h2{margin-top:10px}
 
-/* comparativo do problema */
-.versus{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
-.vcard{border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--bg2)}
-.vcard.bad{border-color:rgba(255,45,85,.3)}
-.vcard.good{border-color:rgba(34,211,238,.34);background:linear-gradient(180deg,rgba(34,211,238,.07),var(--bg2))}
-.vcard .who{font-family:var(--H);font-weight:800;font-size:15px;margin-bottom:20px;color:var(--mist)}
-.stars{font-size:21px;letter-spacing:3px;margin-bottom:7px}
-.vnum{font-family:var(--H);font-weight:900;font-size:46px;letter-spacing:-.04em;line-height:1}
-.vnum small{font-size:15px;font-weight:600;color:var(--mist);letter-spacing:0;margin-left:7px}
-.vcard ul{list-style:none;margin-top:22px;display:grid;gap:11px;font-size:14.5px;color:var(--mist)}
-.vcard li{display:flex;gap:10px}
-.vcard li::before{content:"—";color:var(--line2);flex:none}
-.vs{display:grid;place-items:center;font-family:var(--H);font-weight:900;
-  font-size:14px;color:var(--mist);letter-spacing:.1em}
+/* ---------- mecanismo ---------- */
+.mech{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-sm)}
+.mcard{background:var(--white);border:1px solid var(--line-card);border-radius:var(--radius-md);padding:24px}
+.mcard .n{font-family:var(--S);font-weight:800;font-size:.78rem;letter-spacing:var(--tracking-label);
+  color:var(--ink-500);margin-bottom:12px}
+.mcard p{font-size:.93rem;color:var(--ink-500);margin-top:7px;line-height:1.6}
+.mcard.key{border-color:var(--accent-400);background:linear-gradient(180deg,#f2f7ff 0%,var(--white) 100%);
+  box-shadow:var(--shadow-sm)}
+.mcard.key .n{color:var(--accent-500)}
+.mcard.key h4{color:var(--accent-500)}
 
-/* passos */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
-.step{border:1px solid var(--line);border-radius:22px;padding:32px;background:var(--bg2);
-  position:relative;overflow:hidden}
-.step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:18px;right:22px;
-  font-family:var(--H);font-weight:900;font-size:58px;letter-spacing:-.05em;
-  color:rgba(255,255,255,.055);line-height:1}
-.step h3{font-family:var(--H);font-weight:800;font-size:21px;letter-spacing:-.025em;margin:16px 0 10px}
-.step p{font-size:15px;color:var(--mist)}
-.step i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;
-  font-style:normal;font-size:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
-.step.hl{border-color:rgba(255,45,85,.34);background:linear-gradient(180deg,rgba(255,45,85,.08),var(--bg2))}
-.step.hl i{background:linear-gradient(135deg,var(--live),#ff5e7d)}
+/* ---------- planos ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-sm);align-items:start}
+.plan{background:var(--grad-card);border:1px solid var(--line-plan);border-radius:var(--radius-lg);
+  padding:28px 26px;position:relative;display:grid;gap:16px;align-content:start}
+.plan.best{border-color:var(--accent-500);box-shadow:var(--shadow-md);background:var(--white)}
+.plan .flag{position:absolute;top:18px;right:18px;font-family:var(--S);font-weight:700;font-size:.68rem;
+  letter-spacing:var(--tracking-label);text-transform:uppercase;padding:6px 11px;border-radius:999px;
+  background:var(--navy-900);color:#fff}
+.plan .flag.g{background:var(--success)}
+.plan .kit{font-family:var(--S);font-size:.75rem;font-weight:600;letter-spacing:var(--tracking-label);
+  text-transform:uppercase;color:var(--ink-500)}
+.plan .pname{font-family:var(--S);font-size:1.3rem;font-weight:700;color:var(--ink-900);margin-top:-8px}
+.plan-val{font-size:2.3rem;font-weight:700;line-height:1}
+.plan-val small{font-size:.95rem;font-weight:600;color:var(--ink-500);letter-spacing:0;margin-left:3px}
+.plan .each{font-size:.88rem;color:var(--ink-500);margin-top:-8px}
+.plan .each b{color:var(--success);font-weight:700}
+.plan ul{list-style:none;display:grid;gap:0;border-top:1px solid var(--line-soft)}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--ink-700);
+  padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.plan li:last-child{border-bottom:0}
+.plan li s{color:var(--success);flex:none;text-decoration:none;font-weight:700;margin-top:-1px}
+.pays{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pay{font-size:.72rem;font-weight:600;color:var(--ink-500);background:var(--surface-chip);
+  border:1px solid var(--line-soft);border-radius:7px;padding:4px 9px}
 
-/* prova */
-.proof{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:center}
-.quote{border-left:3px solid var(--live);padding:6px 0 6px 24px;margin:26px 0}
-.quote p{font-size:19px;line-height:1.5}
-.quote cite{display:block;margin-top:12px;font-size:13.5px;color:var(--mist);font-style:normal}
-.facts{display:grid;gap:14px;margin-top:26px}
-.fact{display:flex;gap:15px;align-items:flex-start;padding:18px 20px;border-radius:16px;
-  border:1px solid var(--line);background:var(--bg2)}
-.fact i{font-style:normal;font-size:19px;flex:none;margin-top:1px}
-.fact b{font-family:var(--H);font-weight:800;display:block;font-size:16px;margin-bottom:4px}
-.fact span{font-size:14.5px;color:var(--mist)}
+/* ---------- demonstração ---------- */
+.demo{background:var(--white);border:1px solid var(--line-card);border-radius:var(--radius-lg);
+  padding:clamp(22px,3vw,38px);box-shadow:var(--shadow-sm)}
+.tabs{display:inline-flex;gap:4px;background:var(--surface-chip);border:1px solid var(--line-soft);
+  border-radius:999px;padding:5px;margin-bottom:var(--space-lg)}
+.tab{font-family:var(--S);font-weight:600;font-size:.9rem;padding:9px 20px;border-radius:999px;
+  border:0;background:transparent;color:var(--ink-500);cursor:pointer;transition:.18s}
+.tab[aria-selected=true]{background:var(--navy-900);color:#fff}
+.pane{display:none}
+.pane[data-on]{display:block}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md);align-items:stretch}
+.fstep{background:var(--surface-tint);border:1px solid var(--line-soft);border-radius:var(--radius-md);
+  padding:24px;display:grid;gap:10px;align-content:start}
+.fstep .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--surface-tint-blue);color:var(--accent-500);font-family:var(--S);font-weight:800;font-size:.88rem}
+.fstep p{font-size:.92rem;color:var(--ink-500);line-height:1.6}
+.phone{max-width:300px;margin-inline:auto;background:var(--navy-900);border-radius:34px;padding:11px;
+  box-shadow:var(--shadow-md)}
+.phone-in{background:var(--white);border-radius:25px;overflow:hidden}
+.phone-top{background:var(--surface-chip);padding:11px 16px;font-size:.72rem;color:var(--ink-500);
+  display:flex;justify-content:space-between;border-bottom:1px solid var(--line-soft)}
+.phone-body{padding:26px 20px 28px;text-align:center}
+.phone-body .biz{font-family:var(--S);font-weight:700;font-size:1.05rem;color:var(--ink-900)}
+.phone-body .loc{font-size:.8rem;color:var(--ink-500);margin-top:3px}
+.rate{display:flex;gap:7px;justify-content:center;margin:20px 0 6px;font-size:27px;color:#f5b301}
+.phone-body .ask{font-size:.84rem;color:var(--ink-500)}
+.phone-box{margin-top:18px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface-tint);
+  padding:13px;font-size:.8rem;color:#90a4bd;text-align:left}
+.phone-btn{margin-top:14px;background:var(--accent-500);color:#fff;border-radius:9px;padding:12px;
+  font-family:var(--S);font-weight:600;font-size:.88rem}
+.demo-feat{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-sm);margin-top:var(--space-lg)}
+.dfeat{display:grid;gap:8px}
+.dfeat i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-style:normal;
+  background:var(--surface-tint-blue);color:var(--accent-500);font-size:16px}
+.dfeat p{font-size:.88rem;color:var(--ink-500);line-height:1.55}
 
-/* produto */
-.prod{display:grid;grid-template-columns:.78fr 1.22fr;gap:46px;align-items:center}
-.specs{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:30px}
-.spec{border:1px solid var(--line);border-radius:16px;padding:19px;background:var(--bg2)}
-.spec .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);font-weight:600}
-.spec .v{font-family:var(--H);font-weight:800;font-size:20px;letter-spacing:-.03em;margin-top:6px}
+/* ---------- faixa ---------- */
+.strip{background:var(--white);border:1px solid var(--line-card);border-radius:var(--radius-lg);
+  padding:24px clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;gap:var(--space-md);
+  align-items:center;justify-content:space-between;box-shadow:var(--shadow-sm)}
+.strip p{font-size:1rem;color:var(--ink-700)}
+.strip p b{color:var(--ink-900);font-weight:700}
+.strip .acts{display:flex;gap:10px;flex-wrap:wrap}
 
-/* preços */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
-.plan{border:1px solid var(--line);border-radius:24px;padding:32px 28px;background:var(--bg2);
-  display:grid;gap:18px;align-content:start;position:relative}
-.plan.top{border-color:var(--live);background:linear-gradient(180deg,rgba(255,45,85,.11),var(--bg2));
-  box-shadow:0 22px 60px rgba(255,45,85,.16)}
-.plan .tag{position:absolute;top:-13px;left:28px;font-family:var(--H);font-weight:800;
-  font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:7px 14px;border-radius:999px;
-  background:linear-gradient(135deg,var(--live),#ff5e7d);color:#fff}
-.plan .tag.cy{background:linear-gradient(135deg,var(--cy),#0891b2);color:#04222a}
-.plan .qt{font-family:var(--H);font-weight:800;font-size:17px;letter-spacing:-.02em}
-.plan .qt span{display:block;font-size:13px;font-weight:500;color:var(--mist);letter-spacing:0;margin-top:3px}
-.plan .val{font-family:var(--H);font-weight:900;font-size:42px;letter-spacing:-.045em;line-height:1}
-.plan .val small{font-size:17px;font-weight:700;margin-right:4px;vertical-align:.45em}
-.plan .each{font-size:13.5px;color:var(--mist)}
-.plan .each b{color:var(--cy);font-weight:600}
-.plan ul{list-style:none;display:grid;gap:10px;font-size:14.5px;color:var(--mist);
-  padding-top:16px;border-top:1px solid var(--line)}
-.plan li{display:flex;gap:10px}
-.plan li::before{content:"✓";color:var(--cy);flex:none;font-weight:700}
+/* ---------- duas colunas ---------- */
+.split{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--space-md);align-items:start}
+.panel{background:var(--white);border:1px solid var(--line-card);border-radius:var(--radius-lg);
+  padding:clamp(24px,3vw,36px);box-shadow:var(--shadow-sm)}
+.panel.top{border-top:3px solid var(--accent-500)}
+.rows{display:grid;gap:10px;margin-top:var(--space-lg)}
+.row{background:var(--surface-tint);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+  padding:15px 18px;font-size:.95rem;color:var(--ink-700)}
+.hint{margin-top:var(--space-md);background:var(--surface-tint-blue);border:1px solid #cfe2fb;
+  border-radius:var(--radius-md);padding:20px}
+.hint h4{margin-bottom:6px}
+.hint p{font-size:.92rem;color:var(--ink-700)}
+.hint a{color:var(--accent-500);font-weight:700;text-decoration:underline;display:inline-block;margin-top:10px}
+.spec{border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:14px 16px;margin-top:10px}
+.spec .k{font-size:.72rem;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--ink-500);font-weight:600}
+.spec .v{font-family:var(--S);font-weight:700;font-size:1.05rem;color:var(--ink-900);margin-top:2px}
 
-/* para quem */
-.fors{display:flex;flex-wrap:wrap;gap:11px}
-.for{padding:12px 19px;border-radius:999px;border:1px solid var(--line);
-  font-size:14.5px;font-weight:500;color:var(--mist);background:var(--bg2)}
+/* ---------- trios ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-sm)}
+.tcard{background:var(--grad-card-soft);border:1px solid var(--line-card);border-radius:var(--radius-lg);
+  padding:28px 26px}
+.tcard i{display:block;font-style:normal;font-size:22px;color:var(--accent-500);margin-bottom:14px}
+.tcard p{font-size:.93rem;color:var(--ink-500);margin-top:8px;line-height:1.6}
+.tcard ul{list-style:none;margin-top:14px;display:grid;gap:7px}
+.tcard li{font-size:.88rem;color:var(--ink-700);padding-left:15px;position:relative}
+.tcard li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent-400)}
 
-/* faq */
-.faq{display:grid;gap:12px;max-width:860px}
-details{border:1px solid var(--line);border-radius:18px;background:var(--bg2);overflow:hidden}
-summary{cursor:pointer;padding:22px 26px;font-family:var(--H);font-weight:700;font-size:17.5px;
-  letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:18px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:24px;font-weight:600;color:var(--mist);flex:none;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 26px 24px;color:var(--mist);font-size:15.5px}
+/* ---------- faq ---------- */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);align-items:start}
+.q{background:var(--white);border:1px solid var(--line-card);border-radius:var(--radius-md);padding:22px 24px}
+.q h4{margin-bottom:7px}
+.q p{font-size:.92rem;color:var(--ink-500);line-height:1.62}
 
-/* atendimento humano, antes do fechamento */
-.human{border:1px solid var(--line);border-radius:22px;background:var(--bg2);
-  padding:28px 30px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;
-  max-width:860px}
-.human img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;
-  border:2px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.human .who{font-family:var(--H);font-weight:800;font-size:17px;letter-spacing:-.02em;margin-bottom:3px}
-.human .role{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--cy);font-weight:600;margin-bottom:12px}
-.human p{font-size:15px;color:var(--mist)}
-@media(max-width:620px){
-  .human{grid-template-columns:1fr;gap:16px;padding:24px;text-align:left}
+/* ---------- atendimento ---------- */
+.human{display:flex;gap:20px;align-items:center;background:var(--white);border:1px solid var(--line-card);
+  border-radius:var(--radius-lg);padding:26px 28px;box-shadow:var(--shadow-sm)}
+.human img{width:68px;height:68px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line-soft)}
+.human .lb{font-size:.72rem;letter-spacing:var(--tracking-label);text-transform:uppercase;
+  color:var(--accent-500);font-weight:700;margin-bottom:4px}
+.human p{font-size:.93rem;color:var(--ink-500);margin-top:6px}
+
+/* ---------- fechamento ---------- */
+.final{background:var(--white);border:1px solid var(--line-card);border-radius:var(--radius-lg);
+  padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1.15fr .85fr;gap:var(--space-lg);
+  align-items:center;box-shadow:var(--shadow-md)}
+.final p{color:var(--ink-500);margin-top:var(--space-sm);max-width:46ch}
+.final .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- rodapé ---------- */
+footer{background:var(--navy-900);color:#9fb3cb;padding-block:clamp(44px,5vw,64px) 32px;margin-top:var(--space-section)}
+.fgrid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:var(--space-lg)}
+footer .logo{color:#fff;margin-bottom:14px}
+footer p{font-size:.9rem;line-height:1.7}
+footer h5{font-family:var(--S);font-weight:700;font-size:.95rem;color:#fff;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px;font-size:.9rem}
+footer ul a:hover{color:#fff}
+.fbot{border-top:1px solid rgba(255,255,255,.1);margin-top:var(--space-lg);padding-top:22px;
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.82rem}
+.legal{margin-top:16px;font-size:.78rem;line-height:1.7;color:#6b7f98;max-width:96ch}
+
+/* ---------- responsivo ---------- */
+@media(max-width:1040px){
+  .feat,.demo-feat{grid-template-columns:1fr 1fr}
+  .hero-grid,.split,.final{grid-template-columns:1fr}
+  .final .acts{justify-content:flex-start}
+  .fgrid{grid-template-columns:1fr 1fr}
 }
-
-/* fechamento */
-.final{text-align:center;padding:96px 0 110px;
-  background:linear-gradient(180deg,transparent,rgba(255,45,85,.07))}
-.final h2{max-width:16ch;margin-inline:auto}
-.final p{color:var(--mist);max-width:54ch;margin:20px auto 0;font-size:18px}
-.final .hero-cta{justify-content:center;margin-top:36px}
-
-footer{border-top:1px solid var(--line);padding:40px 0;font-size:13.5px;color:var(--mist)}
-.fgrid{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
-.fine{margin-top:20px;font-size:12.5px;line-height:1.65;color:#6f6a64;max-width:92ch}
-
-/* mobile */
-@media(max-width:980px){
-  .mech .wrap{grid-template-columns:1fr;gap:16px}
-  .hero-3d img{right:-40%;opacity:.17;width:150vw}
-  .hero-shot{transform:none;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-  .hero-grid,.proof,.prod{grid-template-columns:1fr;gap:32px}
-  .hero-grid .shot{order:-1;aspect-ratio:16/11}
-  .shot.light{aspect-ratio:4/3.4}
-  .versus{grid-template-columns:1fr}
-  .vs{padding:4px 0}
-  .steps,.plans{grid-template-columns:1fr}
-  .nav nav{display:none}
-  .nav .btn{display:none}
+@media(max-width:860px){
+  .nav nav,.nav .right .pill-live{display:none}
   .burger{display:block}
-  .hero{padding:48px 0 64px}
-  section{padding:66px 0}
-  h1{font-size:clamp(34px,8.6vw,46px)}
-  .specs{grid-template-columns:1fr 1fr}
-  .btn-lg{width:100%;padding:17px 22px}
-  .hero-cta{flex-direction:column;align-items:stretch}
-  .glow{opacity:.5}
+  .nav{height:68px}
+  .plans,.mech,.trio,.faq,.flow{grid-template-columns:1fr}
+  .hero-grid .shot{order:-1}
+  .strip{flex-direction:column;align-items:stretch}
+  .strip .acts .btn{flex:1}
+  body.menu .nav nav{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;
+    gap:0;background:var(--white);border-bottom:1px solid var(--line);padding:6px 18px 14px}
+  body.menu .nav nav a{padding:13px 0;border-bottom:1px solid var(--line-soft)}
 }
-@media(max-width:420px){
-  .specs{grid-template-columns:1fr}
+@media(max-width:560px){
+  .feat,.demo-feat,.fgrid{grid-template-columns:1fr}
+  .human{flex-direction:column;align-items:flex-start}
+  .hero-cta .btn{width:100%}
 }
-/* menu aberto no mobile */
-body.menu .nav nav{display:flex;position:absolute;top:70px;left:0;right:0;
-  flex-direction:column;gap:0;background:rgba(7,7,10,.97);backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line);padding:8px 4vw 16px}
-body.menu .nav nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
 </style>
 </head>
 <body>
 
-<div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
-
 <header>
   <div class="wrap nav">
-    <div class="logo"><b>◉</b> NFC-Scale</div>
+    <div class="logo"><i>◉</i> NFC-Scale</div>
     <nav>
       <a href="#como">Como funciona</a>
-      <a href="#prova">Por que funciona</a>
+      <a href="#kits">Kits e preços</a>
       <a href="#produto">O produto</a>
-      <a href="#precos">Preços</a>
+      <a href="#suporte">Entrega e suporte</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn btn-p" href="#precos">Quero a minha</a>
-    <button class="burger" type="button" aria-label="Menu">☰</button>
+    <div class="right">
+      <span class="pill-live"><s></s> Envio para todo o Brasil</span>
+      <a class="btn btn-d" href="#kits">Quero a minha</a>
+    </div>
+    <button class="burger" type="button" aria-label="Abrir menu">☰</button>
   </div>
 </header>
 
@@ -305,304 +311,323 @@ body.menu .nav nav a{padding:14px 0;border-bottom:1px solid var(--line);font-siz
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-3d" aria-hidden="true"><img src="produto-ambiente.webp" alt="" width="1024" height="1024"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Você em primeiro lugar no Google</div>
-      <h1>Seu concorrente não é melhor que você. Ele só tem <mark>mais avaliação</mark>.</h1>
-      <p class="lede">A plaquinha que fica no seu balcão e transforma cliente satisfeito em avaliação no Google. <b>O cliente aproxima o celular e cai direto na tela de avaliar.</b> Sem link, sem QR code, sem ficar pedindo.</p>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="label">Avaliação por aproximação · Tecnologia NFC</div>
+        <h1 style="margin-top:14px">Seu concorrente não é melhor.<br><b>Ele só tem mais avaliação.</b></h1>
+        <p class="lead">Sem app. Sem QR code. Sem mensalidade. O cliente encosta o celular e avalia.</p>
+        <p class="sub">A plaquinha fica no seu balcão e transforma cliente satisfeito em avaliação no Google. Em vez de pedir, mandar link e torcer para a pessoa lembrar, ela resolve ali, antes de ir embora.</p>
 
-      <div class="chips">
-        <span class="chip on">Funciona por aproximação (NFC)</span>
-        <span class="chip">Não precisa de app</span>
-        <span class="chip">Sem mensalidade</span>
-        <span class="chip">Pronta para usar</span>
+        <div class="hero-cta">
+          <a class="btn btn-p" href="#kits">Ver kits e preços</a>
+          <a class="btn btn-g" href="#como">Ver como funciona</a>
+        </div>
+
+        <div class="chips">
+          <span class="chip">⚡ <b>8 segundos</b> por avaliação</span>
+          <span class="chip">📱 iPhone e Android</span>
+          <span class="chip">♾️ Sem mensalidade</span>
+          <span class="chip">📍 Programada antes do envio</span>
+        </div>
       </div>
 
-      <div class="hero-cta">
-        <a class="btn btn-p btn-lg" href="#precos">Ver os kits e preços</a>
-        <a class="btn btn-g btn-lg" href="#como">Como funciona</a>
-      </div>
-
-      <div class="price-tag"><span>a partir de</span><strong>R$ 175,90</strong><span>à vista</span></div>
+      <figure class="shot">
+        <img src="produto-ambiente.webp" alt="Plaquinha NFC de avaliação sobre o balcão de uma cafeteria" width="1024" height="1024" fetchpriority="high">
+        <figcaption class="tagbox">
+          <i>⚡</i>
+          <div><b>8 segundos</b><span>Do toque do celular à avaliação publicada.</span></div>
+        </figcaption>
+      </figure>
     </div>
 
-    <figure class="shot hero-shot">
-      <img src="produto-ambiente.webp" alt="Plaquinha de avaliação sobre o balcão de uma cafeteria" width="1024" height="1024" fetchpriority="high">
-      <figcaption class="badge">
-        <i>⚡</i>
-        <p><b>8 segundos</b>É o tempo entre o cliente encostar o celular e a avaliação estar publicada.</p>
-      </figcaption>
-    </figure>
+    <div class="feat">
+      <div class="fcard"><h4>Chip NFC</h4><p>Gravado com o link do seu perfil antes de sair daqui</p></div>
+      <div class="fcard"><h4>Sem dependência</h4><p>Não usa bateria, Wi-Fi, app nem câmera do cliente</p></div>
+      <div class="fcard"><h4>Impressa em 3D</h4><p>Acabamento fosco, nas cores preta ou branca</p></div>
+      <div class="fcard"><h4>Pagamento único</h4><p>Sem assinatura, renovação ou taxa por uso</p></div>
+    </div>
   </div>
 </section>
 
-<!-- MECANISMO, LOGO NO INICIO -->
-<section class="mech">
+<!-- MECANISMO -->
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="t"><b>Como o Google escolhe</b>quem aparece primeiro no mapa</div>
-    <div class="mf off"><i>01</i><div><b>Relevância</b><span>Seu perfil preenchido e na categoria certa.</span></div></div>
-    <div class="mf off"><i>02</i><div><b>Distância</b><span>Onde seu ponto fica. Isso você não muda.</span></div></div>
-    <div class="mf on"><i>03</i><div><b>Popularidade</b><span>Volume e nota das avaliações. É aqui que a placa age.</span></div></div>
+    <div class="shead">
+      <div class="label">Como o Google escolhe</div>
+      <h2>Dos três fatores do ranqueamento local, <br>você só consegue construir um</h2>
+      <p class="sub">A central de ajuda do Perfil da Empresa descreve assim: “Os resultados locais se baseiam principalmente em relevância, distância e popularidade.”</p>
+    </div>
+
+    <div class="mech">
+      <div class="mcard">
+        <div class="n">Fator 01</div>
+        <h4>Relevância</h4>
+        <p>Seu perfil preenchido, na categoria certa, com serviços e horários. Dá para resolver numa tarde — e depois não muda mais.</p>
+      </div>
+      <div class="mcard">
+        <div class="n">Fator 02</div>
+        <h4>Distância</h4>
+        <p>Onde seu ponto fica em relação a quem está pesquisando. Esse você não muda sem mudar de endereço.</p>
+      </div>
+      <div class="mcard key">
+        <div class="n">Fator 03 · onde a placa age</div>
+        <h4>Popularidade</h4>
+        <p>Volume e nota das avaliações. É o único fator que cresce todo dia que você atende — desde que o cliente consiga avaliar.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- PROBLEMA -->
-<section>
+<!-- KITS -->
+<section id="kits" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">O problema real</div>
-      <h2>Ninguém escolhe o melhor. <em>Escolhe o mais bem avaliado.</em></h2>
-      <p>Quando alguém pesquisa o seu serviço na sua cidade, o Google mostra três negócios no topo do mapa. A pessoa não visita os três. Ela olha a nota, olha quantas avaliações tem, e liga para um.</p>
+    <div class="shead">
+      <div class="label">Escolha seu kit</div>
+      <h2>Cada ponto onde o cliente para <br>é uma chance de avaliação</h2>
+      <p class="sub">Pagamento único, sem fidelidade. Caixa, recepção e mesa coletam mais do que só o caixa.</p>
     </div>
 
-    <div class="versus">
-      <div class="vcard bad">
-        <div class="who">O concorrente da esquina</div>
-        <div class="stars">★★★★★</div>
-        <div class="vnum">4,8 <small>· 214 avaliações</small></div>
+    <div class="plans">
+      <div class="plan">
+        <div class="kit">Kit individual</div>
+        <div class="pname">Start</div>
+        <div class="plan-val">R$ 175<small>,90</small></div>
+        <div class="each">R$ 175,90 por unidade</div>
         <ul>
-          <li>Aparece primeiro no mapa</li>
-          <li>Passa confiança antes de atender</li>
-          <li>Recebe a ligação que era sua</li>
-          <li>Pode até cobrar mais caro</li>
+          <li><s>✓</s> 1 plaquinha NFC</li>
+          <li><s>✓</s> Chip gravado com seu perfil</li>
+          <li><s>✓</s> Cor preta ou branca</li>
+          <li><s>✓</s> Pronta para usar</li>
+          <li><s>✓</s> Envio para todo o Brasil</li>
         </ul>
+        <a class="btn btn-g btn-full" href="https://pay.hypercash.com.br/pt/checkout/b492d8ea-6687-461b-8cdc-ddfe9c999017" rel="noopener">Comprar 1 unidade</a>
+        <div class="pays"><span class="pay">PIX</span><span class="pay">Boleto</span><span class="pay">Cartão</span></div>
       </div>
 
-      <div class="vs">VS</div>
-
-      <div class="vcard good">
-        <div class="who">Você, hoje</div>
-        <div class="stars">★★★★★</div>
-        <div class="vnum">5,0 <small>· 11 avaliações</small></div>
+      <div class="plan best">
+        <div class="flag">Mais escolhido</div>
+        <div class="kit">Kit duplo</div>
+        <div class="pname">Scale</div>
+        <div class="plan-val">R$ 289<small>,90</small></div>
+        <div class="each">R$ 144,95 cada · <b>economize R$ 61,90</b></div>
         <ul>
-          <li>Nota melhor, mas aparece depois</li>
-          <li>Atende melhor e ninguém sabe</li>
-          <li>Depende de indicação boca a boca</li>
-          <li>Perde para quem só pediu mais</li>
+          <li><s>✓</s> 2 plaquinhas NFC</li>
+          <li><s>✓</s> Chips gravados com seu perfil</li>
+          <li><s>✓</s> Pode misturar as cores</li>
+          <li><s>✓</s> Caixa + recepção cobertos</li>
+          <li><s>✓</s> Envio para todo o Brasil</li>
         </ul>
+        <a class="btn btn-p btn-full" href="https://pay.hypercash.com.br/pt/checkout/6203b868-ff3a-43e3-85c1-a2ed5e08d62a" rel="noopener">Comprar 2 unidades</a>
+        <div class="pays"><span class="pay">PIX</span><span class="pay">Boleto</span><span class="pay">Cartão</span></div>
+      </div>
+
+      <div class="plan">
+        <div class="flag g">Melhor valor</div>
+        <div class="kit">Kit completo</div>
+        <div class="pname">Pro</div>
+        <div class="plan-val">R$ 379<small>,90</small></div>
+        <div class="each">R$ 126,63 cada · <b>economize R$ 147,80</b></div>
+        <ul>
+          <li><s>✓</s> 3 plaquinhas NFC</li>
+          <li><s>✓</s> Chips gravados com seu perfil</li>
+          <li><s>✓</s> Pode misturar as cores</li>
+          <li><s>✓</s> Atendimento inteiro coberto</li>
+          <li><s>✓</s> Ideal para quem tem equipe</li>
+        </ul>
+        <a class="btn btn-g btn-full" href="https://pay.hypercash.com.br/pt/checkout/1bc16d3b-7506-4085-bfc1-c3111b164656" rel="noopener">Comprar 3 unidades</a>
+        <div class="pays"><span class="pay">PIX</span><span class="pay">Boleto</span><span class="pay">Cartão</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- COMO FUNCIONA -->
-<section id="como">
+<!-- DEMONSTRAÇÃO -->
+<section id="como" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Como funciona</div>
-      <h2>Três passos. <em>Nenhum deles é seu.</em></h2>
-      <p>Você configura uma vez, na hora que receber. Depois a plaquinha trabalha sozinha, todo dia, com todo cliente que entra.</p>
+    <div class="shead">
+      <div class="label">Como funciona</div>
+      <h2>Três passos — e nenhum deles é seu</h2>
+      <p class="sub">Você configura uma vez. Depois a plaquinha trabalha sozinha, com todo cliente que entra.</p>
     </div>
 
-    <div class="steps">
-      <div class="step">
-        <i>📍</i>
-        <h3>Deixe no balcão</h3>
-        <p>No caixa, na recepção, na mesa de atendimento. Onde o cliente já está parado esperando o troco ou a comanda.</p>
+    <div class="demo">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-pane="p1">No seu balcão</button>
+        <button class="tab" role="tab" aria-selected="false" data-pane="p2">No celular do cliente</button>
       </div>
-      <div class="step hl">
-        <i>📲</i>
-        <h3>O cliente aproxima o celular</h3>
-        <p>Sem baixar nada, sem apontar câmera, sem digitar endereço. Encostou, abriu. Funciona em iPhone e Android.</p>
+
+      <div class="pane" id="p1" data-on>
+        <div class="flow">
+          <div class="fstep"><div class="dot">01</div><h4>Deixe à vista</h4><p>No caixa, na recepção ou na mesa de atendimento — onde o cliente já está parado esperando o troco ou a comanda.</p></div>
+          <div class="fstep"><div class="dot">02</div><h4>Ele aproxima o celular</h4><p>Sem baixar nada, sem apontar câmera, sem digitar endereço. Encostou, abriu. Funciona em iPhone e Android.</p></div>
+          <div class="fstep"><div class="dot">03</div><h4>A avaliação entra</h4><p>Abre a página do seu negócio com as estrelas prontas. O cliente toca e pronto — escrever é opcional.</p></div>
+        </div>
       </div>
-      <div class="step">
-        <i>⭐</i>
-        <h3>Cai direto na avaliação</h3>
-        <p>A tela que abre já é a da sua empresa, com as estrelas prontas. O cliente só toca e escreve. Ou nem escreve, só dá as cinco.</p>
+
+      <div class="pane" id="p2">
+        <div class="phone">
+          <div class="phone-in">
+            <div class="phone-top"><span>9:41</span><span>▮▮▮</span></div>
+            <div class="phone-body">
+              <div class="biz">Seu negócio aqui</div>
+              <div class="loc">Aracaju · SE</div>
+              <div class="rate">★ ★ ★ ★ ★</div>
+              <div class="ask">Como foi sua experiência?</div>
+              <div class="phone-box">Compartilhe detalhes da sua experiência...</div>
+              <div class="phone-btn">Publicar avaliação</div>
+            </div>
+          </div>
+        </div>
+        <p class="sub" style="text-align:center;max-width:44ch;margin-inline:auto">Representação ilustrativa. A tela que abre é a página pública de avaliação do seu próprio perfil.</p>
+      </div>
+
+      <div class="demo-feat">
+        <div class="dfeat"><i>⚡</i><h4>Sem fricção</h4><p>Nenhum passo depende de o cliente lembrar depois.</p></div>
+        <div class="dfeat"><i>🔁</i><h4>Uso ilimitado</h4><p>A mesma placa atende todos os clientes, todo dia.</p></div>
+        <div class="dfeat"><i>🔒</i><h4>Nada é filtrado</h4><p>A placa não seleciona quem avalia — isso viola as regras.</p></div>
+        <div class="dfeat"><i>🔧</i><h4>Regravável</h4><p>Mudou de perfil? O chip pode ser reprogramado.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROVA -->
-<section id="prova">
-  <div class="wrap proof">
-    <div>
-      <div class="eyebrow">Por que isso mexe no ranqueamento</div>
-      <h2>Distância você não controla. <em>Avaliação você controla.</em></h2>
-
-      <div class="quote">
-        <p>“Os resultados locais se baseiam principalmente em relevância, distância e popularidade. Avaliações positivas e respostas úteis podem ajudar sua empresa a se destacar.”</p>
-        <cite>— Google, central de ajuda do Perfil da Empresa</cite>
+<!-- FAIXA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="strip">
+      <p><b>Pagamento único, sem mensalidade.</b> Chip gravado antes do envio e suporte humano depois da compra.</p>
+      <div class="acts">
+        <a class="btn btn-p" href="#kits">Escolher meu kit</a>
+        <a class="btn btn-g" href="#duvidas">Tirar uma dúvida</a>
       </div>
-
-      <p class="lede" style="margin-top:0">Dos três fatores que o Google usa, você só consegue mexer em dois. E o mais fácil de mexer, hoje, ainda de graça, é <b>quantas pessoas falam bem de você</b>.</p>
-    </div>
-
-    <div class="facts">
-      <div class="fact"><i>🎯</i><div><b>Relevância</b><span>Depende do seu perfil estar completo e na categoria certa. Dá para arrumar numa tarde.</span></div></div>
-      <div class="fact"><i>📏</i><div><b>Distância</b><span>É onde seu ponto fica em relação a quem pesquisa. Isso você não muda sem mudar de endereço.</span></div></div>
-      <div class="fact"><i>🏆</i><div><b>Popularidade</b><span>É aqui que a plaquinha entra. Volume e nota das avaliações pesam nesse fator — e é o único que cresce todo dia que você atende.</span></div></div>
     </div>
   </div>
 </section>
 
 <!-- PRODUTO -->
-<section id="produto">
-  <div class="wrap prod">
-    <figure class="shot light">
-      <img src="produto-medidas.webp" alt="Medidas da plaquinha: 12 cm de altura, 7 cm de largura e base de 3,5 cm" width="1200" height="1200" loading="lazy">
-    </figure>
-    <div>
-      <div class="eyebrow">O produto</div>
-      <h2>Chega pronta. <em>Só encostar e usar.</em></h2>
-      <p class="lede">Impressa em 3D, acabamento fosco, com o chip NFC já programado para o seu perfil. Não tem bateria para trocar, não tem Wi-Fi para configurar, não tem app para instalar.</p>
+<section id="produto" style="padding-top:0">
+  <div class="wrap split">
+    <div class="panel top">
+      <h2>Negócios que vivem de quem passa na porta <br>precisam aparecer antes</h2>
+      <p class="sub">Quando alguém pesquisa o seu serviço na sua cidade, o Google mostra três negócios no topo do mapa. A pessoa não visita os três — ela olha a nota, olha quantas avaliações tem e liga para um.</p>
 
-      <div class="specs">
-        <div class="spec"><div class="k">Altura</div><div class="v">12 cm</div></div>
-        <div class="spec"><div class="k">Largura</div><div class="v">7 cm</div></div>
-        <div class="spec"><div class="k">Base</div><div class="v">3,5 cm</div></div>
-        <div class="spec"><div class="k">Cores</div><div class="v">Preto e branco</div></div>
+      <div class="rows">
+        <div class="row">Quem atende bem e tem 11 avaliações perde para quem atende igual e tem 214.</div>
+        <div class="row">Pedir avaliação na mão gera constrangimento e quase nunca vira avaliação.</div>
+        <div class="row">Mandar o link depois esbarra no cliente que já saiu e não volta ao assunto.</div>
       </div>
 
-      <div class="chips">
-        <span class="chip">Sem bateria</span>
-        <span class="chip">Sem mensalidade</span>
-        <span class="chip">iPhone e Android</span>
-        <span class="chip">Programada antes de enviar</span>
+      <div class="hint">
+        <h4>Já tem perfil no Google mas não sabe se está certo?</h4>
+        <p>Categoria errada, horário desatualizado ou serviços em branco seguram o perfil mesmo com avaliação boa. Vale conferir antes de começar a coletar.</p>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <h3>Ficha técnica</h3>
+      <p class="sub" style="margin-top:6px">Dimensões e materiais da plaquinha.</p>
+      <div class="chips" style="margin-top:16px">
+        <span class="chip">Impressão 3D</span><span class="chip">Acabamento fosco</span><span class="chip">NFC regravável</span>
+      </div>
+      <div class="spec"><div class="k">Altura</div><div class="v">12 cm</div></div>
+      <div class="spec"><div class="k">Largura</div><div class="v">7 cm</div></div>
+      <div class="spec"><div class="k">Base</div><div class="v">3,5 cm</div></div>
+      <div class="spec"><div class="k">Cores</div><div class="v">Preto e branco</div></div>
+      <div class="spec"><div class="k">Alimentação</div><div class="v">Não precisa</div></div>
+      <a class="btn btn-d btn-full" style="margin-top:18px" href="#kits">Ver os kits</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ENTREGA E SUPORTE -->
+<section id="suporte" style="padding-top:0">
+  <div class="wrap">
+    <div class="shead">
+      <div class="label">Entrega e suporte</div>
+      <h2>Chega pronta — e com gente <br>do outro lado se precisar</h2>
+    </div>
+    <div class="trio">
+      <div class="tcard">
+        <i>📦</i>
+        <h3>Programada antes do envio</h3>
+        <p>Depois da compra a gente pede o link do seu Perfil da Empresa e grava no chip. Você recebe e já está funcionando.</p>
+        <ul><li>Sem configuração da sua parte</li><li>Sem instalar aplicativo</li></ul>
+      </div>
+      <div class="tcard">
+        <i>🎧</i>
+        <h3>Suporte humano</h3>
+        <p>Se travar na hora de usar, tem pessoa de verdade respondendo — não é formulário automático nem robô.</p>
+        <ul><li>Atendimento por WhatsApp</li><li>Ajuda na primeira configuração</li></ul>
+      </div>
+      <div class="tcard">
+        <i>🔄</i>
+        <h3>Chip regravável</h3>
+        <p>Mudou o nome, o endereço ou o perfil da empresa? O link continua o mesmo, e o chip pode ser regravado.</p>
+        <ul><li>Não vira peça morta</li><li>Acompanha a sua operação</li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PREÇOS -->
-<section id="precos">
+<!-- PAGAMENTO -->
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Escolha o seu kit</div>
-      <h2>Quem tem mais de um ponto de contato, <em>coleta mais.</em></h2>
-      <p>A conta é simples: cada lugar onde o cliente para é uma chance de avaliação. Caixa, recepção e mesa coletam mais do que só o caixa.</p>
+    <div class="shead">
+      <div class="label">Sem letra miúda</div>
+      <h2>Chega de serviço que cobra <br>todo mês para sempre</h2>
+      <p class="sub">Você paga a plaquinha uma vez. Não existe assinatura, renovação nem taxa por avaliação recebida.</p>
     </div>
-
-    <div class="plans">
-      <div class="plan">
-        <div class="qt">1 unidade<span>Para testar no caixa</span></div>
-        <div class="val"><small>R$</small>175,90</div>
-        <div class="each">R$ 175,90 por unidade</div>
-        <ul>
-          <li>Chip NFC programado</li>
-          <li>Escolha a cor</li>
-          <li>Pronta para usar</li>
-        </ul>
-        <a class="btn btn-g" href="https://pay.hypercash.com.br/pt/checkout/b492d8ea-6687-461b-8cdc-ddfe9c999017" rel="noopener">Quero 1 unidade</a>
-      </div>
-
-      <div class="plan top">
-        <div class="tag">Mais escolhido</div>
-        <div class="qt">2 unidades<span>Caixa + recepção</span></div>
-        <div class="val"><small>R$</small>289,90</div>
-        <div class="each">R$ 144,95 por unidade · <b>você economiza R$ 61,90</b></div>
-        <ul>
-          <li>Dois pontos de coleta</li>
-          <li>Pode misturar as cores</li>
-          <li>Chips programados</li>
-          <li>Pronta para usar</li>
-        </ul>
-        <a class="btn btn-p" href="https://pay.hypercash.com.br/pt/checkout/6203b868-ff3a-43e3-85c1-a2ed5e08d62a" rel="noopener">Quero 2 unidades</a>
-      </div>
-
-      <div class="plan">
-        <div class="tag cy">Melhor valor</div>
-        <div class="qt">3 unidades<span>Cobre o atendimento inteiro</span></div>
-        <div class="val"><small>R$</small>379,90</div>
-        <div class="each">R$ 126,63 por unidade · <b>você economiza R$ 147,80</b></div>
-        <ul>
-          <li>Três pontos de coleta</li>
-          <li>Pode misturar as cores</li>
-          <li>Chips programados</li>
-          <li>Ideal para quem tem equipe</li>
-        </ul>
-        <a class="btn btn-g" href="https://pay.hypercash.com.br/pt/checkout/1bc16d3b-7506-4085-bfc1-c3111b164656" rel="noopener">Quero 3 unidades</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PARA QUEM -->
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Para quem é</div>
-      <h2>Se o cliente entra no seu ponto, <em>funciona.</em></h2>
-    </div>
-    <div class="fors">
-      <span class="for">Restaurantes</span><span class="for">Bares</span><span class="for">Cafeterias</span>
-      <span class="for">Salões de beleza</span><span class="for">Barbearias</span><span class="for">Clínicas</span>
-      <span class="for">Consultórios</span><span class="for">Pet shops</span><span class="for">Academias</span>
-      <span class="for">Oficinas</span><span class="for">Lojas de roupa</span><span class="for">Óticas</span>
-      <span class="for">Imobiliárias</span><span class="for">Escritórios</span><span class="for">Hotéis e pousadas</span>
-      <span class="for">Lava-jatos</span><span class="for">Farmácias</span><span class="for">Estúdios de tatuagem</span>
+    <div class="trio">
+      <div class="tcard"><i>💳</i><h3>Pagamento simplificado</h3><p>PIX, boleto ou cartão de crédito, com checkout seguro.</p></div>
+      <div class="tcard"><i>♾️</i><h3>Sem mensalidade</h3><p>Nenhuma cobrança recorrente depois da compra. A placa é sua.</p></div>
+      <div class="tcard"><i>🚚</i><h3>Envio nacional</h3><p>Despacho para todo o Brasil assim que o chip estiver gravado.</p></div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="duvidas">
+<section id="duvidas" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Antes de você perguntar</div>
-      <h2>As dúvidas que todo mundo tem.</h2>
+    <div class="shead">
+      <div class="label">Antes de você perguntar</div>
+      <h2>Últimas dúvidas antes de pedir a sua</h2>
+      <p class="sub">Respostas diretas para você decidir com segurança.</p>
     </div>
 
     <div class="faq">
-      <details open>
-        <summary>O cliente precisa baixar algum aplicativo?</summary>
-        <p>Não. O NFC já vem de fábrica em praticamente todo celular dos últimos anos, iPhone e Android. O cliente encosta o aparelho na plaquinha e o navegador abre sozinho na página de avaliação.</p>
-      </details>
-      <details>
-        <summary>E se o celular do cliente for antigo e não tiver NFC?</summary>
-        <p>Aí ele não consegue pelo toque. É uma parcela pequena hoje, mas existe. Por isso a plaquinha não substitui o atendimento: ela facilita para a maioria, que é quem você vai deixar de perder.</p>
-      </details>
-      <details>
-        <summary>Isso garante que eu vou ficar em primeiro lugar?</summary>
-        <p>Não garante, e quem promete isso está mentindo. O Google pesa três coisas: relevância, distância e popularidade. A plaquinha age sobre a popularidade, que é o fator que você consegue construir. Distância ninguém muda. O que ela faz é tirar do seu caminho o motivo mais comum de ter poucas avaliações: ninguém pede, e quando pede, o cliente não acha o link.</p>
-      </details>
-      <details>
-        <summary>Posso escolher avaliação boa e barrar as ruins?</summary>
-        <p>Não, e isso é proposital. Filtrar avaliação é contra as regras do Google e dá suspensão de perfil. O que a plaquinha faz é dar a mesma facilidade para todo mundo — e, na prática, quem está satisfeito é a maioria silenciosa que nunca avaliava.</p>
-      </details>
-      <details>
-        <summary>Tem mensalidade?</summary>
-        <p>Não. Você paga a plaquinha uma vez. Não existe assinatura, renovação ou taxa de uso.</p>
-      </details>
-      <details>
-        <summary>Já vem configurada com o meu negócio?</summary>
-        <p>Sim. O chip é programado com o link de avaliação do seu perfil antes do envio. Você recebe, tira da embalagem e já está funcionando.</p>
-      </details>
-      <details>
-        <summary>E se eu mudar o nome ou o endereço da empresa?</summary>
-        <p>O link do seu perfil continua o mesmo, então a plaquinha segue funcionando. Se um dia precisar apontar para outro perfil, o chip pode ser regravado.</p>
-      </details>
+      <div class="q"><h4>1. O cliente precisa baixar algum aplicativo?</h4><p>Não. O NFC já vem de fábrica em praticamente todo celular dos últimos anos, iPhone e Android. Ele encosta o aparelho e o navegador abre sozinho na página de avaliação.</p></div>
+      <div class="q"><h4>2. E se o celular do cliente for antigo?</h4><p>Aí ele não consegue pelo toque. É uma parcela pequena hoje, mas existe. A placa facilita para a maioria — que é justamente quem você vinha perdendo.</p></div>
+      <div class="q"><h4>3. Isso garante o primeiro lugar no Google?</h4><p>Não, e quem promete isso está mentindo. O Google pesa relevância, distância e popularidade. A placa age sobre a popularidade, o fator que você consegue construir. Distância ninguém muda.</p></div>
+      <div class="q"><h4>4. Posso barrar avaliação ruim?</h4><p>Não, e isso é proposital. Filtrar avaliação é contra as regras do Google e dá suspensão de perfil. A placa dá a mesma facilidade para todo mundo — e quem está satisfeito costuma ser a maioria silenciosa.</p></div>
+      <div class="q"><h4>5. Tem mensalidade ou renovação?</h4><p>Não. Pagamento único. Não existe assinatura, taxa de uso nem cobrança por avaliação recebida.</p></div>
+      <div class="q"><h4>6. Quanto tempo até começar a usar?</h4><p>Assim que chegar. O chip já vem gravado com o link do seu perfil, então é tirar da embalagem e deixar no balcão.</p></div>
     </div>
-  </div>
-</section>
 
-<!-- ATENDIMENTO -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="human">
-      <img src="atendimento.png" alt="Responsável pelo atendimento da NFC-Scale" width="76" height="76" loading="lazy">
+    <div class="human" style="margin-top:var(--space-md)">
+      <img src="atendimento.png" alt="Responsável pelo atendimento da NFC-Scale" width="68" height="68" loading="lazy">
       <div>
-        <div class="role">Atendimento NFC-Scale</div>
-        <div class="who">Sua placa não sai daqui sem estar programada</div>
-        <p>Depois da compra a gente pede o link do seu Perfil da Empresa, grava no chip e só então envia. Se travar alguma coisa na hora de usar, tem gente de verdade do outro lado para resolver — não é formulário automático.</p>
+        <div class="lb">Atendimento NFC-Scale</div>
+        <h4>Sua placa não sai daqui sem estar programada</h4>
+        <p>Depois da compra pedimos o link do seu Perfil da Empresa, gravamos no chip e só então enviamos. Ficou alguma dúvida na hora de usar? É com a gente que você fala.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- FECHAMENTO -->
-<section class="final" id="garantir">
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="eyebrow" style="text-align:center">Chega de depender de sorte</div>
-    <h2>Todo cliente satisfeito que sai sem avaliar é um ponto que o concorrente ganha.</h2>
-    <p>Você já faz o trabalho difícil, que é atender bem. Falta só a parte fácil: deixar o cliente registrar isso antes de ir embora.</p>
-    <div class="hero-cta">
-      <a class="btn btn-p btn-lg" href="https://pay.hypercash.com.br/pt/checkout/6203b868-ff3a-43e3-85c1-a2ed5e08d62a" rel="noopener">Garantir a minha agora</a>
-      <a class="btn btn-g btn-lg" href="#precos">Rever os kits</a>
+    <div class="final">
+      <div>
+        <h2>Todo cliente satisfeito que sai sem avaliar é um ponto que o concorrente ganha</h2>
+        <p>Você já faz o trabalho difícil, que é atender bem. Falta a parte fácil: deixar o cliente registrar isso antes de ir embora.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-p" href="https://pay.hypercash.com.br/pt/checkout/6203b868-ff3a-43e3-85c1-a2ed5e08d62a" rel="noopener">Garantir a minha agora</a>
+        <a class="btn btn-g" href="#kits">Rever os kits</a>
+      </div>
     </div>
-    <p style="font-size:14px;margin-top:22px">Pagamento seguro · Pix, cartão ou boleto · Envio para todo o Brasil</p>
   </div>
 </section>
 
@@ -611,22 +636,65 @@ body.menu .nav nav a{padding:14px 0;border-bottom:1px solid var(--line);font-siz
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div class="logo"><b>◉</b> NFC-Scale</div>
-      <div>Avaliação por aproximação · Tecnologia NFC</div>
+      <div>
+        <div class="logo"><i>◉</i> NFC-Scale</div>
+        <p>Plaquinha de avaliação por aproximação para negócios locais que dependem de quem pesquisa no Google antes de escolher.</p>
+      </div>
+      <div>
+        <h5>Produto</h5>
+        <ul>
+          <li><a href="#como">Como funciona</a></li>
+          <li><a href="#produto">Ficha técnica</a></li>
+          <li><a href="#kits">Kits e preços</a></li>
+          <li><a href="#suporte">Entrega e suporte</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Comprar</h5>
+        <ul>
+          <li><a href="https://pay.hypercash.com.br/pt/checkout/b492d8ea-6687-461b-8cdc-ddfe9c999017" rel="noopener">Kit Start · 1 unidade</a></li>
+          <li><a href="https://pay.hypercash.com.br/pt/checkout/6203b868-ff3a-43e3-85c1-a2ed5e08d62a" rel="noopener">Kit Scale · 2 unidades</a></li>
+          <li><a href="https://pay.hypercash.com.br/pt/checkout/1bc16d3b-7506-4085-bfc1-c3111b164656" rel="noopener">Kit Pro · 3 unidades</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Dúvidas</h5>
+        <ul>
+          <li><a href="#duvidas">Perguntas frequentes</a></li>
+          <li><a href="#duvidas">Compatibilidade</a></li>
+          <li><a href="#suporte">Prazo e envio</a></li>
+        </ul>
+      </div>
     </div>
-    <p class="fine">
-      Produto independente, sem vínculo, patrocínio ou endosso do Google LLC. Google, Google Maps e Perfil da Empresa no Google são marcas do Google LLC, citadas aqui apenas para indicar a plataforma com a qual a plaquinha funciona.
-      A plaquinha facilita o acesso do cliente à página pública de avaliação do seu próprio perfil; ela não altera, filtra nem seleciona avaliações, e não há garantia de posição nos resultados de busca — o ranqueamento local depende de relevância, distância e popularidade, conforme critérios do próprio Google. Imagens meramente ilustrativas.
+
+    <div class="fbot">
+      <span>© 2026 NFC-Scale. Todos os direitos reservados.</span>
+      <span>Avaliação por aproximação · Tecnologia NFC</span>
+    </div>
+
+    <p class="legal">
+      Produto independente, sem vínculo, patrocínio ou endosso do Google LLC. Google, Google Maps e Perfil da Empresa no Google são marcas do Google LLC, citadas apenas para indicar a plataforma com a qual a plaquinha funciona.
+      A plaquinha facilita o acesso do cliente à página pública de avaliação do seu próprio perfil; não altera, filtra nem seleciona avaliações, e não há garantia de posição nos resultados de busca — o ranqueamento local depende de relevância, distância e popularidade, conforme critérios do próprio Google. Imagens meramente ilustrativas.
     </p>
   </div>
 </footer>
 
 <script>
 (function(){
-var bg = document.querySelector('.burger');
+  var bg = document.querySelector('.burger');
   if (bg) bg.addEventListener('click', function(){ document.body.classList.toggle('menu'); });
   document.querySelectorAll('.nav nav a').forEach(function(l){
     l.addEventListener('click', function(){ document.body.classList.remove('menu'); });
+  });
+
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      t.setAttribute('aria-selected','true');
+      document.querySelectorAll('.pane').forEach(function(p){ p.removeAttribute('data-on'); });
+      var alvo = document.getElementById(t.dataset.pane);
+      if (alvo) alvo.setAttribute('data-on','');
+    });
   });
 })();
 </script>
