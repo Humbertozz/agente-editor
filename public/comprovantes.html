@@ -274,14 +274,15 @@ footer.ft{color:var(--mist)}
 .mini dt{font-size:13px;color:var(--mist)}
 .mini dd{margin:0}
 .price .sob{font-size:30px}
-@media (min-width:760px){.plans.duo{grid-template-columns:1fr 1fr;max-width:820px;margin-left:auto;margin-right:auto}}
+.plan.unico{max-width:480px;margin:0 auto}
+.unico .obs{font-size:14px;color:#cbd5e1;text-align:center}
 @media (max-width:420px){.nav .btn.sm{padding-left:10px;padding-right:10px}.nav .wm{font-size:19px}}
 </style>
 </head>
 <body>
 <header class="nav gut"><div class="page">
   <a class="logo" href="#inicio" aria-label="Comprovante agent"><span class="wm">Comprovante <b>agent</b></span></a>
-  <nav class="nav-links" aria-label="Seções"><a href="#como">Como funciona</a><a href="#respostas">Resultados</a><a href="#recursos">Recursos</a><a href="#seguranca">Segurança</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+  <nav class="nav-links" aria-label="Seções"><a href="#como">Como funciona</a><a href="#respostas">Resultados</a><a href="#recursos">Recursos</a><a href="#seguranca">Segurança</a><a href="#planos">Preço</a><a href="#duvidas">Dúvidas</a></nav>
   <div class="nav-r"><a class="btn sm pri" href="#contato" data-demo>Agendar</a></div>
 </div></header>
 <main id="inicio">
@@ -342,13 +343,13 @@ footer.ft{color:var(--mist)}
 </div></section>
 
 <section class="sec gut" id="planos"><div class="page">
-  <div class="sec-h"><span class="eyebrow">Planos</span><h2>Comece pelos novos, pelos antigos ou pelos dois</h2></div>
-  <div class="plans duo"><div class="plan hl"><span class="badge-top">Para o dia a dia</span><h3>Plano mensal</h3><div class="price"><b class="sob">Sob consulta</b></div><p class="eq">Varia com a quantidade de comprovantes por mês.</p><ul><li><span>Análise de cada comprovante novo</span></li><li><span>Alerta de Pix já usado, com o motivo</span></li><li><span>Comparação com o extrato importado</span></li><li><span>Fila de conferência e relatórios</span></li></ul><a class="btn block pri" href="#contato" data-demo data-plano="comprovantes_mensal">Agendar demonstração</a></div><div class="plan"><span class="badge-top">Para começar em ordem</span><h3>Análise do histórico</h3><div class="price"><b class="sob">Sob consulta</b></div><p class="eq">Serviço à parte, conforme o volume de arquivos.</p><ul><li><span>Leitura em lote dos comprovantes antigos</span></li><li><span>Busca de repetidos entre clientes e vendas</span></li><li><span>Relatório para a sua equipe conferir</span></li></ul><a class="btn block" href="#contato" data-demo data-plano="comprovantes_historico">Agendar demonstração</a></div></div>
+  <div class="sec-h"><span class="eyebrow">Preço</span><h2>Um valor único, com tudo incluído</h2><p>Você paga uma vez, à vista.</p></div>
+  <div class="plan hl unico"><span class="badge-top">Pagamento único</span><h3>Comprovante agent</h3><div class="price"><b>R$ 1.355,93</b><span>pagamento único</span></div><p class="eq">À vista, no Pix ou no cartão de crédito.</p><ul><li><span>Análise de cada comprovante novo</span></li><li><span>Análise em lote dos comprovantes antigos</span></li><li><span>Alerta de Pix já usado, com o motivo</span></li><li><span>Comparação com o extrato importado</span></li><li><span>Fila de conferência com registro das decisões</span></li><li><span>Relatórios em PDF e Excel</span></li></ul><a class="btn block pri" href="https://pay.hypercash.com.br/pt/checkout/60e613a2-09b0-42b5-b434-b2df8c5dfcbd" target="_blank" rel="noopener" data-checkout="comprovantes">Comprar agora</a><a class="lk pd" href="#contato" data-demo data-plano="comprovantes_demo">Agendar demonstração</a><p class="obs">O acesso não é imediato. A implantação é combinada com você depois da compra.</p></div>
 </div></section>
 
 <section class="sec gut" id="duvidas"><div class="page">
   <div class="sec-h"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div>
-  <div class="faq"><details><summary>Só a imagem prova que o Pix foi feito?</summary><p>Não. O agente só mostra “Confirmado” quando acha a transação no extrato de quem recebeu, com o mesmo valor.</p></details><details><summary>Ele acerta sempre?</summary><p>Não. Foto torta, print cortado ou letra duvidosa podem atrapalhar a leitura. Na dúvida, o caso vai para “Conferir à mão”.</p></details><details><summary>O mesmo Pix em duas vendas é sempre um problema?</summary><p>Nem sempre. Um cliente pode pagar duas vendas com um só Pix. Nesse caso, o aviso é leve e você divide o valor entre elas. Entre clientes diferentes, o alerta é forte.</p></details><details><summary>Preciso conectar o banco da empresa?</summary><p>Não. Você importa o extrato em OFX ou CSV. Sem o extrato, o agente ainda procura repetição, mas não confirma a entrada do dinheiro.</p></details><details><summary>Dá para analisar comprovantes antigos?</summary><p>Sim. A análise do histórico é feita em lote e contratada à parte. No fim, você recebe um relatório de repetidos.</p></details><details><summary>Outra empresa pode saber dos meus Pix?</summary><p>Não. Os dados são separados, e nenhuma empresa é avisada sobre registros de outra.</p></details><details><summary>Quanto custa?</summary><p>O plano é mensal e varia com a quantidade de comprovantes. A análise do histórico tem valor à parte. Informamos os valores na demonstração.</p></details></div>
+  <div class="faq"><details><summary>Só a imagem prova que o Pix foi feito?</summary><p>Não. O agente só mostra “Confirmado” quando acha a transação no extrato de quem recebeu, com o mesmo valor.</p></details><details><summary>Ele acerta sempre?</summary><p>Não. Foto torta, print cortado ou letra duvidosa podem atrapalhar a leitura. Na dúvida, o caso vai para “Conferir à mão”.</p></details><details><summary>O mesmo Pix em duas vendas é sempre um problema?</summary><p>Nem sempre. Um cliente pode pagar duas vendas com um só Pix. Nesse caso, o aviso é leve e você divide o valor entre elas. Entre clientes diferentes, o alerta é forte.</p></details><details><summary>Preciso conectar o banco da empresa?</summary><p>Não. Você importa o extrato em OFX ou CSV. Sem o extrato, o agente ainda procura repetição, mas não confirma a entrada do dinheiro.</p></details><details><summary>Dá para analisar comprovantes antigos?</summary><p>Sim. A análise do histórico é feita em lote e está incluída. No fim, você recebe um relatório de repetidos.</p></details><details><summary>Outra empresa pode saber dos meus Pix?</summary><p>Não. Os dados são separados, e nenhuma empresa é avisada sobre registros de outra.</p></details><details><summary>Quanto custa?</summary><p>São R$ 1.355,93, em pagamento único, no Pix ou no cartão à vista.</p></details></div>
 </div></section>
 
 <section class="sec gut" id="contato"><div class="page"><div class="cta-band">
@@ -356,7 +357,7 @@ footer.ft{color:var(--mist)}
   <a class="btn pri lg" id="demoLink" hidden>Agendar demonstração</a>
   <form class="form" id="leadForm">
     <div class="two"><label for="lNome">Nome<input id="lNome" required autocomplete="name"></label><label for="lEmpresa">Empresa<input id="lEmpresa" required autocomplete="organization"></label></div>
-    <div class="two"><label for="lZap">WhatsApp<input id="lZap" required type="tel" autocomplete="tel"></label><label for="lPlano">Interesse<select id="lPlano"><option value="comprovantes_a_definir">Ainda não sei</option><option value="comprovantes_mensal">Plano mensal</option><option value="comprovantes_historico">Análise do histórico</option></select></label></div>
+    <div class="two"><label for="lZap">WhatsApp<input id="lZap" required type="tel" autocomplete="tel"></label><label for="lPlano">Interesse<select id="lPlano"><option value="comprovantes_demo">Ver uma demonstração</option><option value="comprovantes_compra">Quero comprar</option><option value="comprovantes_duvida">Tirar dúvidas</option></select></label></div>
     <button class="btn pri lg" type="submit">Agendar demonstração</button>
     <p class="okmsg" id="leadOk" role="status" hidden>Recebemos seu contato. Vamos falar com você pelo WhatsApp para marcar.</p>
     <p id="leadErr" role="alert" style="color:#fda4af" hidden>Não foi possível enviar agora. Tente de novo em alguns instantes.</p>
@@ -365,7 +366,7 @@ footer.ft{color:var(--mist)}
 </main>
 <footer class="ft gut"><div class="page">
   <div style="display:grid;gap:10px;align-content:start"><span class="logo"><span class="wm">Comprovante <b>agent</b></span></span><p>Conferência de comprovantes de Pix para empresas.</p></div>
-  <div><h4>Produto</h4><nav><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#planos">Planos</a></nav></div>
+  <div><h4>Produto</h4><nav><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#planos">Preço</a></nav></div>
   <div><h4>Contato</h4><nav><a href="#contato" data-demo>Agendar demonstração</a><a href="#duvidas">Dúvidas</a></nav></div>
 </div></footer>
 <script src="config.js?v=20261230"></script>
