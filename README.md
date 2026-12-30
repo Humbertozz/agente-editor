@@ -3,6 +3,7 @@
 Editor de vídeos de lançamento imobiliário com IA: o cliente anexa os takes, escreve a ideia no chat e recebe vídeos verticais de 30s com motion design, cortes no ritmo, cor de cinema, trilha original e locução.
 
 - **Site de vendas + estúdio:** pasta `public/` (no GitHub Pages abre em `.../agente-editor/public/`)
+- **Página principal:** `public/imap.html` (IMAP agent). A raiz do site abre essa página. O link da agenda ou do WhatsApp vai em `DEMO_LINK`, no `public/config.js`
 - **Servidor (IA, créditos, pagamentos):** pasta `api/` (roda na Vercel)
 - **Banco e login:** `supabase.sql` (Supabase)
 
