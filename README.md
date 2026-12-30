@@ -4,6 +4,7 @@ Editor de vídeos de lançamento imobiliário com IA: o cliente anexa os takes, 
 
 - **Site de vendas + estúdio:** pasta `public/` (no GitHub Pages abre em `.../agente-editor/public/`)
 - **Página principal:** `public/imap.html` (IMAP agent). A raiz do site abre essa página. O link da agenda ou do WhatsApp vai em `DEMO_LINK`, no `public/config.js`
+- **Comprovante agent:** `public/comprovantes.html`, no endereço `/comprovantes` (segundo produto, separado do IMAP agent)
 - **Servidor (IA, créditos, pagamentos):** pasta `api/` (roda na Vercel)
 - **Banco e login:** `supabase.sql` (Supabase)
 

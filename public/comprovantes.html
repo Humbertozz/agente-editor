@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Comprovante agent: saiba se o comprovante de Pix já foi usado</title>
+<meta name="description" content="Confira comprovantes de Pix, encontre repetidos e compare com o extrato. Para imobiliárias, loteadoras e construtoras.">
+<meta property="og:title" content="Comprovante agent">
+<meta property="og:description" content="Mande o comprovante e saiba se ele já foi usado.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%23155dfb%22/%3E%3Cpath d=%22M10 7h12v18l-3-2-3 2-3-2-3 2zM13 14l2 2 4-4%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Layout: SaaS no padrão americano — visual herdado do Flamefields, aplicado ao IMAP agent */
+:root{
+  --bg:#060b16; --bg2:#0a1222; --card:rgba(255,255,255,.03); --card2:rgba(255,255,255,.055);
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --fg:#f8fafc; --mist:#94a3b8; --mist2:#64748b;
+  --brand:#155dfb; --brand2:#60a5fa; --ok:#34d399; --warn:#fbbf24; --live:#fb7185;
+  --f-display:"Manrope",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.03em;text-wrap:balance;margin:0}
+p{margin:0}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1180px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand2);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;font-weight:600;font-size:14.5px;border:1px solid var(--line2);background:var(--card2);transition:background-color .15s,border-color .15s,transform .15s}
+.btn:hover{border-color:var(--mist)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px -8px rgba(21,93,251,.7)}
+.btn.pri:hover{background:#2563eb}
+.btn.lg{padding:14px 24px;font-size:16px;border-radius:12px}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lang{display:inline-flex;border:1px solid var(--line2);border-radius:9px;padding:2px;background:var(--card)}
+.lang button{border:0;background:transparent;color:var(--mist);font-size:12px;font-weight:700;padding:5px 9px;border-radius:7px;letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* site */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(6,11,22,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .page{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.wm{font-family:"Outfit",var(--f-display);font-weight:800;letter-spacing:-.035em;font-size:1.22em;line-height:1;color:#f6f6f6}
+.wm b{font-weight:800;background:linear-gradient(95deg,#ffb12a 0%,#ff7a1a 40%,#ff3a2f 75%,#ef0f4d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .wm{font-size:24px}
+.mixeq .wm{font-size:1.15em}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.nav-links{display:none;gap:28px;color:var(--mist);font-size:14px}
+.nav-links a:hover{color:var(--fg)}
+@media (min-width:900px){.nav-links{display:flex}}
+.nav-r{display:flex;gap:8px;align-items:center}
+.nav-r .hide-s{display:none}
+@media (min-width:560px){.nav-r .hide-s{display:inline-flex}}
+.hero{position:relative;overflow:hidden;padding-block:72px 40px;text-align:center}
+.hero::before{content:"";position:absolute;left:50%;top:-360px;transform:translateX(-50%);width:1100px;height:800px;background:radial-gradient(closest-side,rgba(21,93,251,.42),rgba(21,93,251,.07) 60%,transparent);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 0);background-size:110px 100%;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%);pointer-events:none}
+.hero .page{position:relative;z-index:1;display:grid;justify-items:center;gap:22px}
+.announce{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:rgba(10,18,34,.8);border-radius:99px;padding:5px 14px 5px 6px;font-size:13px;color:var(--mist)}
+.announce b{background:var(--brand);color:#fff;border-radius:99px;padding:2px 9px;font-size:11.5px;letter-spacing:.04em}
+.hero h1{font-size:clamp(38px,6.2vw,76px);line-height:1.02;font-weight:800;max-width:15ch}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#a5c8ff 40%,#f3c34a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(16px,1.6vw,20px);color:var(--mist);max-width:40em}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;color:var(--mist);font-size:13.5px}
+.facts span::before{content:"✓";color:var(--ok);font-weight:800;margin-right:7px}
+.frame{position:relative;z-index:1;margin-top:46px;border-radius:18px;border:1px solid var(--line2);background:var(--bg2);box-shadow:0 0 0 1px rgba(21,93,251,.15),0 40px 120px -40px rgba(21,93,251,.6),0 30px 60px -30px rgba(0,0,0,.9);overflow:hidden;text-align:left}
+.frame-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.frame-bar i{width:11px;height:11px;border-radius:50%;background:#2a3346}
+.frame-bar span{margin-left:10px;font-family:var(--f-mono);font-size:11.5px;color:var(--mist2)}
+.frame-body{display:grid;gap:18px;padding:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.frame-body{grid-template-columns:minmax(0,1fr) 300px minmax(0,.8fr);align-items:center;padding:26px}}
+.talk{display:grid;gap:12px;align-content:center}
+.bubble{max-width:290px;font-size:13.5px;padding:11px 13px;border-radius:13px;border:1px solid var(--line2);background:var(--card2)}
+.bubble.u{justify-self:end;background:var(--brand);border-color:var(--brand);border-bottom-right-radius:3px}
+.bubble.a{justify-self:start;border-bottom-left-radius:3px}
+.bubble b{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;color:var(--brand2)}
+.bubble.u b{color:#dbe7ff}
+.phone{position:relative;width:min(300px,100%);justify-self:center;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(148,163,184,.16),0 0 80px -20px rgba(21,93,251,.6)}
+.phone canvas{width:100%;height:100%;display:block}
+.live{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;background:rgba(251,113,133,.92);color:#fff;padding:3px 8px;border-radius:5px}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+.sound{position:absolute;bottom:12px;left:50%;transform:translateX(-50%)}
+.pipeline{display:grid;gap:8px;align-content:center}
+.pipe{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mist);padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pipe::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mist2);flex:none}
+.pipe.on{color:var(--fg);border-color:rgba(21,93,251,.45);background:rgba(21,93,251,.1)}
+.pipe.on::before{background:var(--brand2);box-shadow:0 0 8px var(--brand2)}
+@media (max-width:859px){.talk,.pipeline{display:none}}
+section.sec{padding-block:clamp(64px,8vw,110px)}
+.sec-h{display:grid;gap:14px;max-width:46em;margin:0 auto 44px;text-align:center;justify-items:center}
+.sec-h h2{font-size:clamp(28px,3.6vw,46px);font-weight:800;line-height:1.08}
+.sec-h p{color:var(--mist);font-size:17px}
+.steps3{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:820px){.steps3{grid-template-columns:repeat(3,1fr)}}
+.step{padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--card);display:grid;gap:10px;align-content:start}
+.step .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(21,93,251,.16);color:var(--brand2);font-weight:800;font-family:var(--f-display)}
+.step h3{font-size:20px;font-weight:700}
+.step p{color:var(--mist);font-size:15px}
+.bento{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:760px){.bento{grid-template-columns:repeat(6,1fr)}}
+.tile{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:24px;display:grid;gap:10px;align-content:start;min-width:0}
+.tile svg{color:var(--brand2)}
+.tile h3{font-size:18px;font-weight:700}
+.tile p{color:var(--mist);font-size:14.5px}
+@media (min-width:760px){.t-a{grid-column:span 3}.t-b{grid-column:span 3}.t-c{grid-column:span 2}.t-d{grid-column:span 2}.t-e{grid-column:span 2}}
+.t-a{background:radial-gradient(120% 100% at 0 0,rgba(21,93,251,.18),transparent 60%),var(--card)}
+.wave{display:flex;align-items:flex-end;gap:3px;height:54px;margin-top:6px}
+.wave i{flex:1;background:linear-gradient(180deg,var(--brand2),var(--brand));border-radius:2px;opacity:.85}
+.modes{display:grid;gap:16px}
+@media (min-width:820px){.modes{grid-template-columns:1fr 1fr}}
+.mode{border-radius:18px;padding:28px;border:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.mode.agro{background:linear-gradient(160deg,rgba(251,113,133,.12),transparent 60%)}
+.mode.calm{background:linear-gradient(160deg,rgba(96,165,250,.12),transparent 60%)}
+.mode .tag{justify-self:start;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--mist)}
+.mode h3{font-size:24px;font-weight:800}
+.mode ul{margin:0;padding-left:18px;color:var(--mist);display:grid;gap:5px;font-size:15px}
+.mode q{font-family:var(--f-display);font-weight:800;font-size:16px;color:var(--fg)}
+.plans{display:grid;gap:18px;align-items:stretch}
+@media (min-width:760px){.plans{grid-template-columns:repeat(2,minmax(0,440px));justify-content:center}}
+@media (min-width:1100px){.plans{grid-template-columns:repeat(3,minmax(0,370px))}}
+.plan{position:relative;border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--card);display:flex;flex-direction:column;gap:18px}
+.plan.hl{border-color:rgba(21,93,251,.7);background:linear-gradient(180deg,rgba(21,93,251,.16),var(--card) 55%);box-shadow:0 30px 90px -40px rgba(21,93,251,.75)}
+.plan .badge-top{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.plan .badge-top.gold{background:var(--warn);color:#1a1405}
+.plan h3{font-size:18px;font-weight:700}
+.plan .price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.plan .price b{font-family:var(--f-display);font-weight:800;font-size:40px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.plan .price span{color:var(--mist);font-size:14px}
+.plan .eq{font-size:13.5px;color:var(--mist);min-height:20px}
+.plan .eq strong{color:var(--ok);font-weight:600}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px;flex:1;align-content:start}
+.plan li{display:flex;gap:9px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:17px;height:17px;margin-top:2px;border-radius:50%;background:rgba(52,211,153,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%2334d399' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px no-repeat}
+.plan-note{text-align:center;color:var(--mist2);font-size:13px;margin-top:18px}
+.faq{display:grid;gap:10px;max-width:820px;margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
+.faq summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.faq p{color:var(--mist);margin-top:8px;font-size:15px}
+.cta-band{border-radius:24px;padding:clamp(28px,4.5vw,56px);background:radial-gradient(110% 90% at 100% 0,rgba(21,93,251,.38),transparent 60%),var(--bg2);border:1px solid var(--line2);display:grid;gap:24px}
+@media (min-width:880px){.cta-band{grid-template-columns:1.2fr 1fr;align-items:center}}
+.cta-band h2{font-size:clamp(26px,3vw,40px);font-weight:800}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-size:12.5px;color:var(--mist)}
+.form input,.form textarea,.form select{background:rgba(6,11,22,.7);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;width:100%;color:var(--fg)}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 4px rgba(21,93,251,.15)}
+.form textarea{min-height:84px;resize:vertical}
+.two{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:520px){.two{grid-template-columns:1fr 1fr}}
+.okmsg{color:var(--ok);font-size:14px}
+footer.ft{border-top:1px solid var(--line);padding-block:40px;color:var(--mist2);font-size:13.5px}
+footer.ft .page{display:grid;gap:24px}
+@media (min-width:760px){footer.ft .page{grid-template-columns:1.4fr 1fr 1fr}}
+footer.ft h4{color:var(--fg);font-size:13px;margin:0 0 10px;font-weight:700}
+footer.ft nav{display:grid;gap:7px}
+footer.ft a:hover{color:var(--fg)}
+
+.mixgrid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:720px){.mixgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:1080px){.mixgrid{grid-template-columns:repeat(4,1fr)}}
+.mixcard{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(170deg,rgba(255,90,31,.08),transparent 55%),var(--card);display:grid;gap:10px;align-content:start}
+.mixcard h3{font-size:18px;font-weight:800}
+.mixcard p{color:var(--mist);font-size:14.5px}
+.mixtag{justify-self:start;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(255,90,31,.14);color:#ffb38f;border:1px solid rgba(255,90,31,.35)}
+.mixeq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin-top:28px;font-family:var(--f-display);font-weight:700;font-size:clamp(16px,2vw,22px)}
+.mixeq>b{color:var(--mist2)}
+.mixnote{text-align:center;color:var(--mist2);font-size:12px;margin-top:14px;max-width:60em;margin-inline:auto}
+
+/* IMAP agent */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[id]{scroll-margin-top:84px}
+.hero h1{max-width:17ch}
+.todo{background:rgba(251,191,36,.16);color:#fcd77a;border-radius:5px;padding:0 5px;font-weight:600}
+.lk{color:var(--brand2);text-decoration:underline;text-underline-offset:3px}
+.hero .frame{width:100%;max-width:1000px}
+.demo{display:grid;gap:16px;padding:18px}
+@media (min-width:860px){.demo{grid-template-columns:1fr 1.1fr .9fr;align-items:center;gap:24px;padding:30px 26px}}
+.mail{border:1px solid var(--line2);border-radius:14px;background:var(--card2);padding:16px;font-size:14px}
+.mail b{display:block;margin:2px 0 8px;font-size:15px}
+.mail small{color:var(--mist);font-size:12.5px}
+.mail p{color:#cbd5e1}
+@media (max-width:859px){.demo .pipeline{display:none}}
+.plan .pd{display:block;text-align:center;font-size:14.5px;padding:8px 0}
+.plan .tot{font-size:14.5px;color:#cbd5e1;margin-top:-8px}
+.legend{text-align:center;color:var(--mist);font-size:13px;margin-top:16px}
+.ba{display:grid;gap:12px;max-width:980px;margin:0 auto}
+.ba-h{display:none}
+.ba-r{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ba-r p{padding:16px 20px;font-size:15.5px}
+.ba-r p::before{display:block;font-size:12px;font-weight:700;margin-bottom:3px}
+.ba-r .de{background:linear-gradient(160deg,rgba(251,113,133,.12),transparent 70%);color:var(--mist)}
+.ba-r .de::before{content:"Antes";color:#fda4af}
+.ba-r .pa{background:linear-gradient(160deg,rgba(96,165,250,.16),transparent 70%);font-weight:500}
+.ba-r .pa::before{content:"Depois";color:var(--brand2)}
+@media (min-width:720px){.ba-r{grid-template-columns:1fr 1fr}}
+@media (min-width:600px){.steps3.s4{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.steps3.s4{grid-template-columns:repeat(4,1fr)}}
+.six,.four{display:grid;gap:16px}
+@media (min-width:640px){.six,.four{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.six{grid-template-columns:repeat(3,1fr)}}
+.board{display:grid;gap:12px;padding:14px;border:1px solid var(--line2);border-radius:18px;background:var(--bg2);margin:0}
+.col{border-radius:12px;background:var(--card);padding:12px;display:grid;gap:10px;align-content:start;min-width:0}
+.col h3{font-size:14px;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:8px;color:#cbd5e1}
+.col h3 span{color:var(--mist);font-weight:600}
+.empty{color:var(--mist);font-size:13px}
+@media (min-width:1000px){.board{grid-template-columns:1.25fr 1.25fr .8fr 1.25fr .7fr}}
+.kcard{border:1px solid var(--line2);border-radius:12px;background:#0e1930;padding:14px;display:grid;gap:8px;min-width:0}
+.kcard.risk{border-color:rgba(251,191,36,.5)}
+.kcard h3{display:block;font-size:15.5px;color:var(--fg)}
+.kcard p{font-size:13.5px;color:var(--mist)}
+.ktop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:12px;color:var(--mist)}
+.st{border-radius:99px;padding:1px 8px;font-weight:600}
+.st.novo{background:rgba(96,165,250,.18);color:#a5c8ff}
+.st.and{background:rgba(251,191,36,.16);color:#fcd77a}
+.ktags{display:flex;flex-wrap:wrap;gap:6px}
+.ktags span{font-size:12px;border:1px solid var(--line2);border-radius:7px;padding:2px 8px}
+.kalert{font-size:13px;border-radius:9px;padding:9px 11px;background:rgba(251,191,36,.12);color:#fde9b3}
+.kalert b{display:block;color:#fcd77a}
+.form input,.form select{font-size:16px}
+.cta-band>*{min-width:0}
+.cta-band h2{line-height:1.12}
+footer.ft{color:var(--mist)}
+.plan-note{color:var(--mist)}
+@media (max-width:420px){.hero h1{font-size:35px}.cta-band{padding:24px 18px}}
+
+/* Analisador de comprovantes */
+.wm{white-space:nowrap}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;background:rgba(148,163,184,.16);color:#cbd5e1}
+.chip[data-t=ok]{background:rgba(52,211,153,.15);color:#86efc5}
+.chip[data-t=info]{background:rgba(96,165,250,.18);color:#a5c8ff}
+.chip[data-t=warn]{background:rgba(251,191,36,.16);color:#fcd77a}
+.receipt{background:#f4f6fa;color:#1e293b;border-radius:12px;padding:20px;font-size:13.5px;max-width:290px;width:100%;margin:0 auto}
+.receipt h3{font-size:15px;color:#1e293b;margin-bottom:2px}
+.receipt .v{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:8px 0}
+.receipt dl,.ans dl,.mini{margin:0}
+.receipt dl{display:grid;gap:8px;border-top:1px dashed #b6c0cf;padding-top:12px}
+.receipt dt{color:#56637a;font-size:12px}
+.receipt dd{margin:0;font-weight:600}
+.receipt .id{background:#ffe49a;border-radius:4px;padding:1px 4px}
+.demo.two{align-items:center}
+@media (min-width:860px){.demo.two{grid-template-columns:.8fr 1.2fr;padding:34px}}
+.verdict{display:grid;gap:12px;min-width:0}
+.verdict .q{border:1px solid var(--line2);border-radius:14px;background:#0e1930;padding:16px 18px;display:grid;gap:8px;justify-items:start}
+.verdict .q h3{font-size:16px;margin:0}
+.verdict .q p{font-size:14.5px;color:var(--mist)}
+.answers{display:grid;gap:16px}
+@media (min-width:860px){.answers{grid-template-columns:1fr 1fr}}
+.ans{border:1px solid var(--line2);border-radius:18px;background:var(--card);padding:24px 22px;min-width:0}
+.ans .qn{color:var(--brand2);font-size:13px;font-weight:600}
+.ans h3{font-size:22px;margin:4px 0 14px}
+.ans dl>div{padding:13px 0;border-top:1px solid var(--line);display:grid;gap:6px}
+.ans dd{margin:0;color:var(--mist);font-size:15px}
+.truth{max-width:760px;margin:22px auto 0;text-align:center;color:#cbd5e1}
+.queue{display:grid;gap:14px}
+@media (min-width:900px){.queue{grid-template-columns:repeat(3,1fr)}}
+.queue .kcard{padding:18px;align-content:start}
+.mini{display:grid;gap:8px}
+.mini>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.mini dt{font-size:13px;color:var(--mist)}
+.mini dd{margin:0}
+.price .sob{font-size:30px}
+@media (min-width:760px){.plans.duo{grid-template-columns:1fr 1fr;max-width:820px;margin-left:auto;margin-right:auto}}
+@media (max-width:420px){.nav .btn.sm{padding-left:10px;padding-right:10px}.nav .wm{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="nav gut"><div class="page">
+  <a class="logo" href="#inicio" aria-label="Comprovante agent"><span class="wm">Comprovante <b>agent</b></span></a>
+  <nav class="nav-links" aria-label="Seções"><a href="#como">Como funciona</a><a href="#respostas">Resultados</a><a href="#recursos">Recursos</a><a href="#seguranca">Segurança</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+  <div class="nav-r"><a class="btn sm pri" href="#contato" data-demo>Agendar</a></div>
+</div></header>
+<main id="inicio">
+<section class="hero gut">
+  <div class="page">
+    <span class="announce" style="padding-left:14px">Para imobiliárias, loteadoras e construtoras</span>
+    <h1>Mande o comprovante e saiba <em>se ele já foi usado</em></h1>
+    <p class="lead">Importe o extrato e confira também se o dinheiro entrou. Feito para quem recebe entrada ou sinal por Pix.</p>
+    <div class="ctas"><a class="btn pri lg" href="#contato" data-demo>Agendar demonstração</a><a class="btn lg" href="#como">Ver como funciona</a></div>
+    <div class="facts"><span>Aceita foto, print e PDF</span><span>Mostra o motivo de cada alerta</span><span>Quem decide é a equipe</span></div>
+  </div>
+  <div class="page"><div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>Comprovante agent</span></div>
+    <div class="demo two">
+      <div class="receipt"><h3>Comprovante de Pix</h3><div class="v">R$ 5.000,00</div><dl><div><dt>Pagador</dt><dd>Cliente Exemplo B</dd></div><div><dt>Recebedor</dt><dd>Loteadora Exemplo</dd></div><div><dt>ID da transação</dt><dd><span class="id">E0000…EXEMPLO</span></dd></div></dl></div>
+      <div class="verdict">
+        <div class="q"><h3>O dinheiro entrou?</h3><span class="chip" data-t="ok">Confirmado</span><p>O ID do Pix está no extrato, com o mesmo valor.</p></div>
+        <div class="q"><h3>O comprovante tem algum alerta?</h3><span class="chip" data-t="warn">Já usado</span><p>O mesmo ID já está na Venda 104, de outro cliente. Precisa de conferência.</p></div>
+      </div>
+    </div>
+  </div><p class="legend">Exemplo ilustrativo</p></div>
+</section>
+
+<section class="sec gut" id="problema"><div class="page">
+  <div class="sec-h"><span class="eyebrow">O problema</span><h2>O comprovante chegou. Mas alguém conferiu?</h2><p>Ele chega por WhatsApp, e&#8288;-&#8288;mail ou CRM, é anexado, e o processo segue.</p></div>
+  <div class="mixgrid"><div class="mixcard"><span class="mixtag">Repetição</span><h3>O mesmo Pix em duas vendas</h3><p>Um comprovante já usado volta em outro contrato, e a equipe não percebe.</p></div><div class="mixcard"><span class="mixtag">Imagem</span><h3>O dinheiro que não entrou</h3><p>A imagem parece certa, mas o valor nunca caiu na conta da empresa.</p></div><div class="mixcard"><span class="mixtag">Dados</span><h3>Valor, data ou conta diferentes</h3><p>O comprovante existe, mas não bate com o que foi combinado na venda.</p></div><div class="mixcard"><span class="mixtag">Histórico</span><h3>Anos de arquivos sem conferência</h3><p>Os comprovantes antigos ficam guardados e ninguém compara um com o outro.</p></div></div>
+</div></section>
+
+<section class="sec gut" id="antes-depois"><div class="page">
+  <div class="sec-h"><span class="eyebrow">Antes e depois</span><h2>Da imagem anexada ao pagamento conferido</h2></div>
+  <div class="ba"><div class="ba-r"><p class="de">A equipe anexa a imagem e segue o processo.</p><p class="pa">Cada comprovante passa por uma conferência antes.</p></div><div class="ba-r"><p class="de">Ninguém lembra se aquele Pix já apareceu.</p><p class="pa">A tela mostra onde, quando e quem enviou da outra vez.</p></div><div class="ba-r"><p class="de">Conferir com o extrato é trabalho manual.</p><p class="pa">O extrato importado é comparado com os comprovantes.</p></div><div class="ba-r"><p class="de">A decisão fica perdida em uma conversa.</p><p class="pa">A decisão fica gravada, com autor, data e motivo.</p></div></div>
+</div></section>
+
+<section class="sec gut" id="como"><div class="page">
+  <div class="sec-h"><span class="eyebrow">Como funciona</span><h2>Quatro passos até a decisão</h2></div>
+  <div class="steps3 s4"><div class="step"><span class="n">1</span><h3>Envie o comprovante</h3><p>Arraste o arquivo, cole a imagem ou envie pelo celular. Aceita JPG, PNG e PDF.</p></div><div class="step"><span class="n">2</span><h3>O agente lê os dados</h3><p>Ele busca o ID do Pix, valor, data, pagador e recebedor.</p></div><div class="step"><span class="n">3</span><h3>Ele compara</h3><p>Procura repetição nos seus registros e o pagamento no extrato que você importou.</p></div><div class="step"><span class="n">4</span><h3>Sua equipe decide</h3><p>A tela mostra o motivo de cada alerta, com a imagem ao lado.</p></div></div>
+</div></section>
+
+<section class="sec gut" id="respostas"><div class="page">
+  <div class="sec-h"><span class="eyebrow">Resultados</span><h2>Duas perguntas, duas respostas separadas</h2><p>Um Pix pode ter entrado na conta e, mesmo assim, já ter sido usado em outra venda.</p></div>
+  <div class="answers"><div class="ans"><span class="qn">Resposta 1</span><h3>O dinheiro entrou?</h3><dl><div><dt><span class=chip data-t=ok>Confirmado</span></dt><dd>O ID do Pix está no extrato, com o mesmo valor.</dd></div><div><dt><span class=chip data-t=info>Provável</span></dt><dd>Sem o ID, mas valor, data e pagador batem com um único lançamento.</dd></div><div><dt><span class=chip data-t=warn>Não encontrado</span></dt><dd>O extrato do período está completo e o Pix não está lá.</dd></div><div><dt><span class=chip data-t=mut>Sem como confirmar</span></dt><dd>Falta o extrato daquele período.</dd></div></dl></div><div class="ans"><span class="qn">Resposta 2</span><h3>O comprovante tem algum alerta?</h3><dl><div><dt><span class=chip data-t=warn>Já usado</span></dt><dd>O mesmo ID está em outro registro. A tela mostra qual.</dd></div><div><dt><span class=chip data-t=warn>Divergente</span></dt><dd>Valor, data ou destinatário diferente do esperado.</dd></div><div><dt><span class=chip data-t=info>Conferir à mão</span></dt><dd>O ID está ilegível, incompleto ou com letra duvidosa.</dd></div><div><dt><span class=chip data-t=ok>Sem alerta</span></dt><dd>Nenhum ponto de atenção foi encontrado.</dd></div></dl></div></div>
+  <p class="truth">A imagem sozinha não prova o pagamento. Por isso, “Confirmado” só aparece quando o Pix é achado no extrato de quem recebeu.</p>
+</div></section>
+
+<section class="sec gut" id="recursos"><div class="page">
+  <div class="sec-h"><span class="eyebrow">Recursos</span><h2>Menos conferência manual, mais segurança na venda</h2></div>
+  <div class="six"><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg><h3>Ache repetição entre clientes e filiais</h3><p>O sistema compara cada Pix com o histórico da sua empresa.</p></div><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg><h3>Coloque o passado em ordem</h3><p>Analise comprovantes antigos em lote e receba um relatório de repetidos.</p></div><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/></svg><h3>Saiba se o dinheiro entrou</h3><p>Importe o extrato em OFX ou CSV para comparar com os comprovantes.</p></div><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><h3>Encontre qualquer Pix sem abrir pastas</h3><p>Busque por ID, nome, valor, período ou número da venda.</p></div><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1h9"/></svg><h3>Tenha prova de quem decidiu</h3><p>Casos com dúvida vão para uma fila, e cada decisão fica registrada.</p></div><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><h3>Leve os dados para onde precisar</h3><p>Baixe relatórios em PDF e Excel ou ligue o agente ao seu CRM.</p></div></div>
+</div></section>
+
+<section class="sec gut" id="fila"><div class="page">
+  <div class="sec-h"><span class="eyebrow">A tela</span><h2>Veja primeiro o que precisa de conferência</h2></div>
+  <div class="queue"><article class="kcard"><div class="ktop"><span>Venda 118</span><span>R$ 5.000,00</span></div><h3>Cliente Exemplo B</h3><dl class="mini"><div><dt>O dinheiro entrou?</dt><dd><span class="chip" data-t="ok">Confirmado</span></dd></div><div><dt>Tem alerta?</dt><dd><span class="chip" data-t="warn">Já usado</span></dd></div></dl><p>O mesmo ID aparece na Venda 104, de outro cliente.</p></article><article class="kcard"><div class="ktop"><span>Venda 121</span><span>R$ 2.300,00</span></div><h3>Cliente Exemplo C</h3><dl class="mini"><div><dt>O dinheiro entrou?</dt><dd><span class="chip" data-t="mut">Sem como confirmar</span></dd></div><div><dt>Tem alerta?</dt><dd><span class="chip" data-t="info">Conferir à mão</span></dd></div></dl><p>Parte do ID está cortada na imagem.</p></article><article class="kcard"><div class="ktop"><span>Venda 104</span><span>R$ 5.000,00</span></div><h3>Cliente Exemplo A</h3><dl class="mini"><div><dt>O dinheiro entrou?</dt><dd><span class="chip" data-t="ok">Confirmado</span></dd></div><div><dt>Tem alerta?</dt><dd><span class="chip" data-t="ok">Sem alerta</span></dd></div></dl><p>O ID do Pix está no extrato, com o mesmo valor.</p></article></div><p class="legend">Exemplo ilustrativo</p>
+</div></section>
+
+<section class="sec gut" id="seguranca"><div class="page">
+  <div class="sec-h"><span class="eyebrow">Segurança</span><h2>Seus comprovantes ficam só com a sua empresa</h2></div>
+  <div class="four"><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><h3>Dados separados por empresa</h3><p>Uma empresa não vê os comprovantes da outra. A busca de repetidos é só dentro da sua.</p></div><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><h3>Arquivos privados</h3><p>Os links dos comprovantes vencem, e o CPF aparece mascarado na tela.</p></div><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7 2 0 3.500.600 4.700 1.700M15 19l2 2 5-5"/></svg><h3>Quem decide é a sua equipe</h3><p>O agente aponta e explica o motivo. Uma pessoa dá a palavra final.</p></div><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.500 8-8 9-4.500-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><h3>Acesso e guarda sob controle</h3><p>Há perfis de dono, analista e consulta. Você define por quanto tempo guardar os dados.</p></div></div>
+</div></section>
+
+<section class="sec gut" id="planos"><div class="page">
+  <div class="sec-h"><span class="eyebrow">Planos</span><h2>Comece pelos novos, pelos antigos ou pelos dois</h2></div>
+  <div class="plans duo"><div class="plan hl"><span class="badge-top">Para o dia a dia</span><h3>Plano mensal</h3><div class="price"><b class="sob">Sob consulta</b></div><p class="eq">Varia com a quantidade de comprovantes por mês.</p><ul><li><span>Análise de cada comprovante novo</span></li><li><span>Alerta de Pix já usado, com o motivo</span></li><li><span>Comparação com o extrato importado</span></li><li><span>Fila de conferência e relatórios</span></li></ul><a class="btn block pri" href="#contato" data-demo data-plano="comprovantes_mensal">Agendar demonstração</a></div><div class="plan"><span class="badge-top">Para começar em ordem</span><h3>Análise do histórico</h3><div class="price"><b class="sob">Sob consulta</b></div><p class="eq">Serviço à parte, conforme o volume de arquivos.</p><ul><li><span>Leitura em lote dos comprovantes antigos</span></li><li><span>Busca de repetidos entre clientes e vendas</span></li><li><span>Relatório para a sua equipe conferir</span></li></ul><a class="btn block" href="#contato" data-demo data-plano="comprovantes_historico">Agendar demonstração</a></div></div>
+</div></section>
+
+<section class="sec gut" id="duvidas"><div class="page">
+  <div class="sec-h"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+  <div class="faq"><details><summary>Só a imagem prova que o Pix foi feito?</summary><p>Não. O agente só mostra “Confirmado” quando acha a transação no extrato de quem recebeu, com o mesmo valor.</p></details><details><summary>Ele acerta sempre?</summary><p>Não. Foto torta, print cortado ou letra duvidosa podem atrapalhar a leitura. Na dúvida, o caso vai para “Conferir à mão”.</p></details><details><summary>O mesmo Pix em duas vendas é sempre um problema?</summary><p>Nem sempre. Um cliente pode pagar duas vendas com um só Pix. Nesse caso, o aviso é leve e você divide o valor entre elas. Entre clientes diferentes, o alerta é forte.</p></details><details><summary>Preciso conectar o banco da empresa?</summary><p>Não. Você importa o extrato em OFX ou CSV. Sem o extrato, o agente ainda procura repetição, mas não confirma a entrada do dinheiro.</p></details><details><summary>Dá para analisar comprovantes antigos?</summary><p>Sim. A análise do histórico é feita em lote e contratada à parte. No fim, você recebe um relatório de repetidos.</p></details><details><summary>Outra empresa pode saber dos meus Pix?</summary><p>Não. Os dados são separados, e nenhuma empresa é avisada sobre registros de outra.</p></details><details><summary>Quanto custa?</summary><p>O plano é mensal e varia com a quantidade de comprovantes. A análise do histórico tem valor à parte. Informamos os valores na demonstração.</p></details></div>
+</div></section>
+
+<section class="sec gut" id="contato"><div class="page"><div class="cta-band">
+  <div style="display:grid;gap:14px"><span class="eyebrow">Demonstração</span><h2>Veja como conferir os comprovantes da sua empresa</h2><p style="color:var(--mist);font-size:16px">Conversamos sobre o seu volume de comprovantes e mostramos como a conferência funciona.</p></div>
+  <a class="btn pri lg" id="demoLink" hidden>Agendar demonstração</a>
+  <form class="form" id="leadForm">
+    <div class="two"><label for="lNome">Nome<input id="lNome" required autocomplete="name"></label><label for="lEmpresa">Empresa<input id="lEmpresa" required autocomplete="organization"></label></div>
+    <div class="two"><label for="lZap">WhatsApp<input id="lZap" required type="tel" autocomplete="tel"></label><label for="lPlano">Interesse<select id="lPlano"><option value="comprovantes_a_definir">Ainda não sei</option><option value="comprovantes_mensal">Plano mensal</option><option value="comprovantes_historico">Análise do histórico</option></select></label></div>
+    <button class="btn pri lg" type="submit">Agendar demonstração</button>
+    <p class="okmsg" id="leadOk" role="status" hidden>Recebemos seu contato. Vamos falar com você pelo WhatsApp para marcar.</p>
+    <p id="leadErr" role="alert" style="color:#fda4af" hidden>Não foi possível enviar agora. Tente de novo em alguns instantes.</p>
+  </form>
+</div></div></section>
+</main>
+<footer class="ft gut"><div class="page">
+  <div style="display:grid;gap:10px;align-content:start"><span class="logo"><span class="wm">Comprovante <b>agent</b></span></span><p>Conferência de comprovantes de Pix para empresas.</p></div>
+  <div><h4>Produto</h4><nav><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#planos">Planos</a></nav></div>
+  <div><h4>Contato</h4><nav><a href="#contato" data-demo>Agendar demonstração</a><a href="#duvidas">Dúvidas</a></nav></div>
+</div></footer>
+<script src="config.js?v=20261230"></script>
+<script>
+(function(){
+  var CFG = window.FF_CONFIG || {}, $ = function(s){ return document.querySelector(s); };
+  // Mesmo DEMO_LINK do IMAP agent. Com DEMO_LINK preenchido no config.js, todos os botões abrem esse link. Vazio: usam o formulário.
+  var link = String(CFG.DEMO_LINK || "").trim();
+  var externo = /^https:\/\//.test(link);
+  if (externo) { $("#leadForm").hidden = true; $("#demoLink").hidden = false; }
+  document.querySelectorAll("[data-demo],#demoLink").forEach(function(a){
+    if (externo) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else if (a.dataset.plano) a.addEventListener("click", function(){ $("#lPlano").value = a.dataset.plano; });
+  });
+  $("#leadForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var b = this.querySelector("button"), ok = false; b.disabled = true; $("#leadErr").hidden = true;
+    try {
+      var r = await fetch((CFG.API_BASE || "").replace(/\/$/, "") + "/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nome: $("#lNome").value.trim(), empresa: $("#lEmpresa").value.trim(), whatsapp: $("#lZap").value.trim(), plano: $("#lPlano").value, idioma: "pt" }) });
+      ok = r.ok;
+    } catch (err) {}
+    if (ok) $("#leadOk").hidden = false; else { $("#leadErr").hidden = false; b.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
